@@ -11,7 +11,7 @@ Yuno Launcher is a GPL-3.0-only fork of Modrinth App, maintained by [Khoidinh123
 - Committer and reviewer: `Khoidinh123`.
 - Proposed release signing approver: `Khoidinh123`.
 - Changes from other contributors require maintainer review.
-- GitHub and SignPath account MFA must be enabled before signing is activated; this has not been verified yet.
+- GitHub security settings showed an authenticator app configured for Khoidinh123 on 2026-12-15. SignPath MFA must be configured when the account exists, before signing is activated.
 
 ## Proposed release policy
 
@@ -31,4 +31,4 @@ Link `SignPath.io` to https://about.signpath.io and `SignPath Foundation` to htt
 
 ## Privacy
 
-See [Privacy and network inventory](PRIVACY.md). Installer disclosure and opt-out behavior still need verification before applying.
+See [Privacy and network inventory](PRIVACY.md). The separate review build disables automatic analytics, crash uploads, Discord activity and shared cosmetic publishing at build time, and displays its privacy/license notice during installation. Installer execution on a clean Windows machine remains to be verified.

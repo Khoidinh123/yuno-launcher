@@ -88,7 +88,11 @@ jobs:
         run: |
           New-Item -ItemType Directory -Path candidate/resources -Force | Out-Null
           Copy-Item target/debug/YunoLauncher.exe candidate/
-          Copy-Item target/debug/WebView2Loader.dll candidate/
+          if (Test-Path target/debug/WebView2Loader.dll) {
+            Copy-Item target/debug/WebView2Loader.dll candidate/
+          } else {
+            Write-Host 'MSVC build uses the statically linked WebView2 loader.'
+          }
           Copy-Item apps/app/resources/yuno-client-support-1.0.0.jar candidate/resources/
           Copy-Item docs/signing/INSTALL-NOTICE.txt candidate/
           Copy-Item docs/signing/CODE_SIGNING.md candidate/

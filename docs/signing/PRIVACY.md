@@ -4,7 +4,7 @@ This policy distinguishes the existing Yuno 12 build from the new unsigned revie
 
 ## Local data
 
-The launcher stores Minecraft instances, mods, settings, logs, selected Minecraft account data, and local skin selections under its application data directory. The existing identifier `CaconModrinthLauncher` is retained for compatibility. An offline Minecraft account stores a chosen local name/profile; it does not itself authenticate a Microsoft account.
+The launcher stores Minecraft instances, mods, settings, logs, selected Minecraft account data, and local skin selections under its application data directory. The normal Yuno 12 identifier `CaconModrinthLauncher` is retained for compatibility. The separate review build uses `CaconModrinthLauncher.SignPathReview` and separate local data. An offline Minecraft account stores a chosen local name/profile; it does not itself authenticate a Microsoft account.
 
 On Windows the Cá Con community session is encrypted with Windows DPAPI before storage. The launcher's community bearer token is not passed to Minecraft. The internal Fabric client receives a separate limited-lifetime badge/skin session and the selected local skin.
 
@@ -28,7 +28,7 @@ Users can choose not to sign into Cá Con, sign out, or avoid the compatible int
 
 Yuno retains upstream code that may contact Modrinth for browsing/downloading content, Mojang/Microsoft for the optional official Minecraft sign-in and downloads, and loader/mod distribution hosts. Removing public Modrinth branding or advertisements does not remove all upstream network requests.
 
-The source still initializes upstream analytics according to the `telemetry` setting. Review the effective default, events, endpoints, and the settings UI before making a final disclosure. Also audit any crash/error reporting and third-party frontend integrations rather than claiming these are absent.
+Normal Yuno 12 initializes upstream analytics according to its telemetry setting and retains upstream error-reporting integration. The separate review build disables these automatic integrations at build time, as described below. Optional browsing, authentication and downloads remain available.
 
 Minecraft itself and third-party mods can contact additional services under their respective policies. Their network behavior and licenses are not changed by signing Yuno.
 
@@ -36,7 +36,7 @@ Minecraft itself and third-party mods can contact additional services under thei
 
 The project contact is the maintainer's GitHub account [Khoidinh123](https://github.com/Khoidinh123) or the [Cá Con Discord](https://discord.gg/cacontaydu). Do not publish the maintainer's private application email by default.
 
-Before requesting production signing, complete this inventory, publish an accurate end-user privacy policy, display it during installation, and provide the relevant installation opt-outs required by SignPath. These items are currently pending.
+Before production signing, verify the final installer on a clean Windows machine against this policy. The review build includes the notice during installation and disables automatic integrations at build time; this does not establish the behavior of normal Yuno 12 or any third-party mod.
 
 ## Unsigned review build
 

@@ -32,11 +32,11 @@ The internal Java support component is compiled from the repository source by th
 
 Proposed committer/reviewer and signing approver: `Khoidinh123`.
 
-MFA: the maintainer reported GitHub 2FA enabled on 2026-12-15. SignPath MFA will be configured when its account exists.
+MFA: GitHub security settings showed an authenticator app configured for Khoidinh123 on 2026-12-15. SignPath MFA will be configured when its account exists.
 
 Code signing policy: [CODE_SIGNING.md](CODE_SIGNING.md)
 
-Privacy inventory: [PRIVACY.md](PRIVACY.md); final installer disclosure/opt-outs pending.
+Privacy inventory: [PRIVACY.md](PRIVACY.md). The review installer includes the notice, and automatic analytics/crash uploads/shared publishing are disabled by its build flags. Clean-machine installer execution remains unverified.
 
 Private contact email: enter the maintainer-provided address directly in SignPath's form; intentionally omitted from public source.
 
