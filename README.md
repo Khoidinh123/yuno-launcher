@@ -21,7 +21,7 @@ The existing bundled mod collection is undergoing a source/license review and is
 
 ## Build and signing status
 
-The current Windows scripts document the local development build, but a clean, GitHub-hosted build of all Yuno-authored components is still required before requesting SignPath signing. Existing Yuno 12 artifacts are unsigned.
+The separate [unsigned Review build](https://github.com/Khoidinh123/yuno-launcher/actions/runs/49368261503) compiles all Yuno-authored components on GitHub-hosted Windows. [Review candidate downloads](https://github.com/Khoidinh123/yuno-launcher/releases/tag/yuno12-review.1) are experimental and unsigned. Existing Yuno 12 artifacts are unsigned. The Review build excludes the third-party mod collection and disables shared cosmetics and automatic analytics/crash uploads.
 
 See [SignPath preparation and remaining blockers](docs/signing/README.md), [Code signing policy](docs/signing/CODE_SIGNING.md), and [Privacy and network inventory](docs/signing/PRIVACY.md).
 
