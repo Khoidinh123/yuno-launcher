@@ -6,6 +6,7 @@ const props = defineProps<{ instanceId: string; gameVersion: string; loader: str
 const emit = defineEmits<{ installed: [] }>()
 const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
+const reviewBuild = import.meta.env.VITE_YUNO_PRIVACY_REVIEW === '1'
 const installing = ref(false)
 const report = ref<PackInstallReport>()
 const messages = defineMessages({
@@ -30,7 +31,7 @@ async function install() {
 }
 </script>
 <template>
- <section class="my-3 flex flex-wrap items-center gap-3 rounded-xl border border-solid border-surface-5 bg-surface-2 p-3" aria-live="polite">
+ <section v-if="!reviewBuild" class="my-3 flex flex-wrap items-center gap-3 rounded-xl border border-solid border-surface-5 bg-surface-2 p-3" aria-live="polite">
   <img src="/cacon-logo.png" alt="" class="h-11 w-11 rounded-lg" />
   <div class="min-w-0 flex-1">
    <strong class="text-contrast">{{ formatMessage(messages.title) }}</strong>

@@ -1,0 +1,102 @@
+name: Yuno review build (unsigned)
+on:
+  push:
+    branches: [yuno12-source]
+    paths:
+      - 'apps/app/**'
+      - 'apps/app-frontend/**'
+      - 'packages/**'
+      - 'mods/yuno-tab-badge/**'
+      - 'scripts/yuno/**'
+      - 'docs/signing/**'
+      - 'vendor/**'
+      - 'Cargo*'
+      - 'pnpm*'
+      - '.github/workflows/yuno-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: yuno-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-review:
+    runs-on: windows-2022
+    timeout-minutes: 100
+    env:
+      SQLX_OFFLINE: 'true'
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      YUNO_PRIVACY_REVIEW: '1'
+      VITE_YUNO_PRIVACY_REVIEW: '1'
+      TURBO_TELEMETRY_DISABLED: '1'
+      TAURI_ENV_PLATFORM: windows
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78
+        id: java21
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build internal Fabric component from source
+        shell: pwsh
+        env:
+          JAVA21_HOME: ${{ steps.java21.outputs.path }}
+        run: node scripts/yuno/build-client-support.mjs
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Rust toolchain
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup override set 1.100.1
+      - name: Install locked dependencies
+        shell: pwsh
+        run: |
+          corepack enable
+          corepack pnpm install --frozen-lockfile
+          Copy-Item packages/app-lib/.env.prod packages/app-lib/.env
+      - name: Prepare unsigned review configuration
+        run: node scripts/yuno/prepare-review-build.mjs
+      - name: Verify account service
+        shell: pwsh
+        run: |
+          npm ci --prefix netlify-cacon
+          npm test --prefix netlify-cacon
+      - name: Build frontend
+        run: corepack pnpm --filter @modrinth/app-frontend build
+      - name: Exclude credits screenshots from review artifact
+        run: node scripts/yuno/prepare-review-build.mjs --after-frontend
+      - name: Build native launcher and installer
+        shell: pwsh
+        run: |
+          cargo build -p theseus_gui --locked
+          if ($LASTEXITCODE -ne 0) { throw 'Native build failed' }
+          Copy-Item target/debug/theseus_gui.exe target/debug/YunoLauncher.exe
+          corepack pnpm --filter @modrinth/app exec tauri bundle --debug --bundles nsis
+          if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
+      - name: Stage unsigned candidate
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path candidate/resources -Force | Out-Null
+          Copy-Item target/debug/YunoLauncher.exe candidate/
+          Copy-Item target/debug/WebView2Loader.dll candidate/
+          Copy-Item apps/app/resources/yuno-client-support-1.0.0.jar candidate/resources/
+          Copy-Item docs/signing/INSTALL-NOTICE.txt candidate/
+          Copy-Item docs/signing/CODE_SIGNING.md candidate/
+          Copy-Item docs/signing/PRIVACY.md candidate/
+          Copy-Item target/debug/bundle/nsis/*-setup.exe candidate/
+          if (Test-Path candidate/resources/caconmod.zip) { throw 'Third-party collection must not be bundled' }
+          Get-ChildItem candidate -File -Recurse | Get-FileHash -Algorithm SHA256 | Format-List | Out-File candidate/SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: yuno-review-unsigned
+          path: candidate/
+          if-no-files-found: error
+          retention-days: 30

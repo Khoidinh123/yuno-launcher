@@ -497,6 +497,9 @@ pub async fn prepare_tab_badge<R: Runtime>(
         serde_json::to_vec(&json!({"minecraftName":name,"skin":skin}))?,
     )
     .await?;
+    if option_env!("YUNO_PRIVACY_REVIEW") == Some("1") {
+        return Ok(Some(internal));
+    }
     let Some(account) = load(app).await? else {
         return Ok(Some(internal));
     };

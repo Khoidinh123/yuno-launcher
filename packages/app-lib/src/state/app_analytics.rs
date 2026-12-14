@@ -22,6 +22,14 @@ pub(crate) async fn init(
     pool: &SqlitePool,
     telemetry: bool,
 ) -> Option<AppAnalytics> {
+    if option_env!("YUNO_PRIVACY_REVIEW") == Some("1") {
+        if let Err(error) = sync_installation_id(pool, false).await {
+            tracing::warn!(
+                "Could not clear review-build analytics identity: {error}"
+            );
+        }
+        return None;
+    }
     let installation_id = match sync_installation_id(pool, telemetry).await {
         Ok(installation_id) => installation_id,
         Err(error) => {

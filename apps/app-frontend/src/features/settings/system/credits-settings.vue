@@ -2,6 +2,7 @@
 import { Button, defineMessages, useVIntl } from '@modrinth/ui'
 import { openCaconCommunity, openCaconTikTok } from '@/platform/app-lib/cacon-pack/commands'
 const { formatMessage } = useVIntl()
+const reviewBuild = import.meta.env.VITE_YUNO_PRIVACY_REVIEW === '1'
 const messages = defineMessages({
  title: { id: 'cacon.credits.title', defaultMessage: 'Credits' },
  developer: { id: 'cacon.credits.developer', defaultMessage: 'DEVELOPER' },
@@ -20,18 +21,18 @@ const messages = defineMessages({
    <section class="credit-card">
     <p class="m-0 text-sm text-secondary">{{ formatMessage(messages.developer) }}</p>
     <div class="flex items-center gap-4">
-     <img src="/credits/face.png" alt="Fishcon" class="h-24 w-24 rounded-xl border border-solid border-surface-5 [image-rendering:pixelated]" />
+     <img v-if="!reviewBuild" src="/credits/face.png" alt="Fishcon" class="h-24 w-24 rounded-xl border border-solid border-surface-5 [image-rendering:pixelated]" />
      <div><strong class="text-lg text-contrast">Fishcon</strong><div>by Cá Con</div><div class="text-secondary">{{ formatMessage(messages.role) }}</div><span class="mt-2 inline-block rounded-full bg-surface-5 px-3 py-1 text-xs">{{ formatMessage(messages.author) }}</span></div>
     </div>
    </section>
    <section class="credit-card">
     <p class="m-0 text-sm text-secondary">{{ formatMessage(messages.profile) }}</p>
-    <a href="https://discord.gg/cacontaydu" @click.prevent="openCaconCommunity()" class="self-center"><img src="/credits/discord.png" alt="Discord Cá Con" class="h-40 max-w-full rounded-xl object-contain" /></a>
+    <a href="https://discord.gg/cacontaydu" @click.prevent="openCaconCommunity()" class="self-center"><img v-if="!reviewBuild" src="/credits/discord.png" alt="Discord Cá Con" class="h-40 max-w-full rounded-xl object-contain" /></a>
    </section>
    <section class="credit-card" style="grid-column: 1 / -1">
     <p class="m-0 text-sm text-secondary">{{ formatMessage(messages.proposer) }}</p>
     <div class="flex flex-wrap items-center gap-5">
-     <img src="/credits/yuno.png" alt="Discord Yuno" class="max-h-80 max-w-full rounded-xl object-contain" />
+     <img v-if="!reviewBuild" src="/credits/yuno.png" alt="Discord Yuno" class="max-h-80 max-w-full rounded-xl object-contain" />
      <div><strong class="text-xl text-contrast">Yuno</strong><div class="text-secondary">iwyunouwu</div><span class="mt-3 inline-block rounded-full bg-surface-5 px-3 py-1 text-sm">{{ formatMessage(messages.proposer) }}</span></div>
     </div>
    </section>

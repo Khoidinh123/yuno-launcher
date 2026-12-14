@@ -30,6 +30,9 @@ impl DiscordGuard {
     /// This MUST be called first in any client method that requires a connection, because those can PANIC if the client is not connected
     /// (No connection is different than a failed connection, the latter will not panic and can be retried)
     pub async fn retry_if_not_ready(&self) -> bool {
+        if option_env!("YUNO_PRIVACY_REVIEW") == Some("1") {
+            return false;
+        }
         let mut client = self.client.write().await;
         if !self.connected.load(std::sync::atomic::Ordering::Relaxed) {
             if client.connect().is_ok() {
@@ -143,12 +146,8 @@ impl DiscordGuard {
             )
             .await?;
         } else {
-            self.set_activity(
-                "Đang ở Yuno Launcher",
-                reconnect_if_fail,
-                pool,
-            )
-            .await?;
+            self.set_activity("Đang ở Yuno Launcher", reconnect_if_fail, pool)
+                .await?;
         }
         Ok(())
     }

@@ -15,3 +15,7 @@ Use JDK 21. Supply a compile classpath containing Minecraft 1.21.4 intermediary 
 Sources and image are distributed with the Yuno Launcher source archive. License: GPL-3.0-only.
 
 Yuno 7 migration removes only the exact original Yuno badge JAR by its known SHA-256 through the content-management API. Modified user files are preserved. The external-load property is scoped to one launch future, merges with existing fabric.addMods arguments, and is not saved into instance JVM settings.
+
+## Clean build
+
+Set JAVA21_HOME to JDK 21, then run `node scripts/yuno/build-client-support.mjs` from the repository root. Build-only Mojang and Fabric inputs are downloaded over HTTPS and checked against hashes. Only Yuno source classes and this component's resources are packaged; Minecraft binaries are not distributed.

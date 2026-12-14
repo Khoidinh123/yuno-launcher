@@ -8,7 +8,7 @@ Name: Yuno Launcher
 
 Maintainer: https://github.com/Khoidinh123
 
-Repository: https://github.com/Khoidinh123/yuno-launcher (public fork created; Yuno modifications not yet published)
+Repository: https://github.com/Khoidinh123/yuno-launcher (Yuno source published on branch yuno12-source)
 
 Release/download URL: pending a public CI-built candidate release
 
@@ -24,9 +24,9 @@ The project is a modified upstream fork, based on commit `3a243aaa4a4508fca15142
 
 ## Packaging and provenance
 
-The existing local Yuno 12 installer includes a third-party mod ZIP with non-OSI/unclear licenses. That installer is not being represented as an eligible all-OSS signing candidate. A separate reviewed build excluding ineligible components, complete source build instructions, GitHub-hosted CI, and applicable license/source notices are required before this application can be submitted.
+The existing local Yuno 12 installer includes a third-party mod ZIP with non-OSI/unclear licenses. That installer is not being represented as an eligible all-OSS signing candidate. A separate unsigned review workflow now excludes that collection, builds the internal client component from public Java source, and displays a privacy/license notice. Public CI success, asset-license clearance and maintainer MFA confirmation are still pending.
 
-The internal Java support component must be compiled from the repository source during CI. No opaque local executable or prebuilt project JAR should be substituted for that build. Signing secrets stay outside the public repository.
+The internal Java support component is compiled from the repository source by the new review CI workflow. No opaque local executable or prebuilt project JAR should be substituted for that build. Signing secrets stay outside the public repository.
 
 ## Roles and privacy
 

@@ -1,6 +1,6 @@
 # Privacy and network inventory for the SignPath application
 
-Draft based on Yuno 12 source; this is not a declaration that the application is network-free. Last reviewed: 2026-12-15.
+This policy distinguishes the existing Yuno 12 build from the new unsigned review build; neither is network-free. Last reviewed: 2026-12-15.
 
 ## Local data
 
@@ -37,3 +37,9 @@ Minecraft itself and third-party mods can contact additional services under thei
 The project contact is the maintainer's GitHub account [Khoidinh123](https://github.com/Khoidinh123) or the [Cá Con Discord](https://discord.gg/cacontaydu). Do not publish the maintainer's private application email by default.
 
 Before requesting production signing, complete this inventory, publish an accurate end-user privacy policy, display it during installation, and provide the relevant installation opt-outs required by SignPath. These items are currently pending.
+
+## Unsigned review build
+
+The build flags `YUNO_PRIVACY_REVIEW=1` and `VITE_YUNO_PRIVACY_REVIEW=1` disable automatic upstream analytics, Sentry initialization, Discord Rich Presence connection attempts and shared TAB/skin ticket creation. The new identifier uses separate local data and does not load the normal launcher community session. Local offline skins still work; shared cosmetics do not publish in this build. The bundled third-party mod collection and credits screenshots are excluded.
+
+The installer displays the privacy and license notice before installation. Community login/friends remain optional user-requested features: do not sign into that service, or sign out, to avoid community account processing. Content browsing/downloads and optional Microsoft sign-in still contact the services listed above. The normal Yuno 12 release predates these review-only restrictions and is not being described as having them.
