@@ -1,6 +1,6 @@
-# SignPath application draft — not submitted
+# SignPath application — submitted 2026-12-15
 
-Do not submit this draft until the readiness blockers in [README.md](README.md) are resolved. Fill in real repository/release links after publication; do not submit placeholders or claim approval.
+Submitted through the official SignPath application form on 2026-12-15 with maintainer consent. The form confirmed: Form submitted — Thank you, we'll be in touch soon. This is a submission receipt, not acceptance or a signing certificate.
 
 ## Project
 
@@ -10,7 +10,7 @@ Maintainer: https://github.com/Khoidinh123
 
 Repository: https://github.com/Khoidinh123/yuno-launcher (Yuno source published on branch yuno12-source)
 
-Release/download URL: https://github.com/Khoidinh123/yuno-launcher/releases/tag/yuno12-review.1 (unsigned review candidate; verify publication before submitting)
+Release/download URL: https://github.com/Khoidinh123/yuno-launcher/releases/tag/yuno12-review.1 (public unsigned review candidate)
 
 Main license: GPL-3.0-only, preserving the upstream and individual package licenses
 

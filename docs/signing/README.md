@@ -1,6 +1,6 @@
 # Yuno Launcher: SignPath preparation
 
-Status: preparation only. No SignPath application has been submitted, no certificate has been granted, and Yuno 12 remains unsigned. Last reviewed: 2026-12-15.
+Status: application submitted on 2026-12-15 through the official SignPath form, which confirmed receipt. SignPath review is pending; no certificate has been granted and all Yuno downloads remain unsigned. Last reviewed: 2026-12-15.
 
 Yuno Launcher is a modified fork of [Modrinth/code](https://github.com/modrinth/code), based on commit `3a243aaa4a4508fca1514219b0d1ce40bb6dfd16`. The launcher and its modifications retain GPL-3.0-only licensing. Package-specific licenses and copyright notices remain applicable.
 
