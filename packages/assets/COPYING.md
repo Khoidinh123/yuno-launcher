@@ -1,5 +1,7 @@
 # Copying
 
+Yuno fork note: upstream restricted branding is removed from the current published tree. The original Yuno text mark and contributed Cá Con logo in `yuno/` use GPL-3.0-only. The restrictions below continue to apply to upstream Modrinth artwork and third-party marks.
+
 The source code of Modrinth's UI library is licensed under the GNU General Public License, Version 3 only, which is provided in the file [LICENSE](./LICENSE). However, some files listed below are licensed under a different license.
 
 ## Modrinth logo

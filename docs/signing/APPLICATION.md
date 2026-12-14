@@ -24,7 +24,7 @@ The project is a modified upstream fork, based on commit `3a243aaa4a4508fca15142
 
 ## Packaging and provenance
 
-The existing local Yuno 12 installer includes a third-party mod ZIP with non-OSI/unclear licenses. That installer is not being represented as an eligible all-OSS signing candidate. A separate unsigned review workflow now excludes that collection, builds the internal client component from public Java source, and displays a privacy/license notice. Public CI success, asset-license clearance and maintainer MFA confirmation are still pending.
+The existing local Yuno 12 installer includes a third-party mod ZIP with non-OSI/unclear licenses. That installer is not being represented as an eligible all-OSS signing candidate. A separate unsigned review workflow now excludes that collection, builds the internal client component from public Java source, and displays a privacy/license notice. The maintainer confirmed publication rights for the Cá Con logo and reported GitHub MFA enabled. Upstream restricted marks are replaced in the current tree. Public CI success and SignPath account setup remain pending.
 
 The internal Java support component is compiled from the repository source by the new review CI workflow. No opaque local executable or prebuilt project JAR should be substituted for that build. Signing secrets stay outside the public repository.
 
@@ -32,7 +32,7 @@ The internal Java support component is compiled from the repository source by th
 
 Proposed committer/reviewer and signing approver: `Khoidinh123`.
 
-MFA: must be confirmed by the maintainer for GitHub and SignPath.
+MFA: the maintainer reported GitHub 2FA enabled on 2026-12-15. SignPath MFA will be configured when its account exists.
 
 Code signing policy: [CODE_SIGNING.md](CODE_SIGNING.md)
 

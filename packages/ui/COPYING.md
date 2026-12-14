@@ -1,5 +1,7 @@
 # Copying
 
+Yuno fork note: the current TextLogo.vue, AnimatedLogo.vue and ModrinthServersIcon.vue contain original Yuno replacements under GPL-3.0-only. The upstream restrictions below apply to the original Modrinth artwork, not to those replacement implementations. Third-party brand notices remain applicable.
+
 The source code of Modrinth's UI library is licensed under the GNU General Public License, Version 3 only, which is provided in the file [LICENSE](./LICENSE). However, some files listed below are licensed under a different license.
 
 ## Modrinth logo
