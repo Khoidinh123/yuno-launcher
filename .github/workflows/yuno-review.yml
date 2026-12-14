@@ -69,6 +69,8 @@ jobs:
         run: |
           npm ci --prefix netlify-cacon
           npm test --prefix netlify-cacon
+      - name: Generate language coverage from source
+        run: corepack pnpm i18n:coverage
       - name: Build frontend
         run: corepack pnpm --filter @modrinth/app-frontend build
       - name: Exclude credits screenshots from review artifact
