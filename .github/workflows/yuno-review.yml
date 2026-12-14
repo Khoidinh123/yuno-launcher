@@ -99,7 +99,12 @@ jobs:
           Copy-Item docs/signing/PRIVACY.md candidate/
           Copy-Item target/debug/bundle/nsis/*-setup.exe candidate/
           if (Test-Path candidate/resources/caconmod.zip) { throw 'Third-party collection must not be bundled' }
-          Get-ChildItem candidate -File -Recurse | Get-FileHash -Algorithm SHA256 | Format-List | Out-File candidate/SHA256SUMS.txt
+          $hashes = @(Get-ChildItem candidate -File -Recurse | Where-Object Name -ne 'SHA256SUMS.txt' | Sort-Object FullName | Get-FileHash -Algorithm SHA256)
+          $hashLines = @($hashes | ForEach-Object {
+            $relative = [IO.Path]::GetRelativePath((Resolve-Path candidate).Path, $_.Path).Replace('\', '/')
+            '{0}  {1}' -f $_.Hash.ToLowerInvariant(), $relative
+          })
+          $hashLines | Set-Content -Encoding utf8 candidate/SHA256SUMS.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: yuno-review-unsigned
