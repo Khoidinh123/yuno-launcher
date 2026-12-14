@@ -4,6 +4,24 @@
 
 @import '@modrinth/ui/src/styles/tailwind-utilities.css';
 
+html.dark-mode,
+html.dark-mode .dark-mode {
+	--surface-1: #0c1726;
+	--surface-1-5: #0e1b2c;
+	--surface-2: #101e30;
+	--surface-2-5: #122135;
+	--surface-3: #14243a;
+	--surface-4: #1b2d45;
+	--surface-5: #263b56;
+	--surface-6: #344d6b;
+	--color-brand: #56acff;
+	--color-brand-highlight: rgba(65, 155, 255, 0.2);
+	--color-brand-shadow: rgba(33, 128, 244, 0.35);
+	--loading-bar-gradient: linear-gradient(to right, #65cbff, #3984ff);
+	--splash-tint-top: rgba(36, 119, 224, 0.32);
+	--splash-tint-bottom: rgba(8, 24, 47, 0.82);
+}
+
 @font-face {
 	font-family: 'bundled-minecraft-font-mrapp';
 	font-style: normal;
@@ -236,4 +254,13 @@ textarea {
 		color: var(--color-button-text);
 		opacity: 0.6;
 	}
+}
+
+.disable-advanced-rendering {
+ &, & * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+ }
 }

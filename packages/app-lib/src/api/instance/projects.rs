@@ -230,13 +230,20 @@ pub async fn add_project_from_path(
 pub async fn is_file_on_modrinth(path: &Path) -> crate::Result<bool> {
     let state = State::get().await?;
     let (_, hash) = fetch::sha1_file_async(path).await?;
-    let files = CachedEntry::get_file_many(
-        &[&hash],
+    let hashes = [hash.as_str()];
+    let lookup = CachedEntry::get_file_many(
+        &hashes,
         Some(CacheBehaviour::Bypass),
         &state.pool,
         &state.api_semaphore,
-    )
-    .await?;
+    );
+    let files =
+        match tokio::time::timeout(std::time::Duration::from_secs(3), lookup)
+            .await
+        {
+            Ok(result) => result?,
+            Err(_) => return Ok(false),
+        };
 
     Ok(!files.is_empty())
 }

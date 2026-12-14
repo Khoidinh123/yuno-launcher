@@ -534,7 +534,7 @@
     "message": "Недавнее"
   },
   "app.hosting.update-required.description": {
-    "message": "Обновитесь, чтобы использовать Modrinth Hosting через Modrinth App"
+    "message": "Обновитесь, чтобы использовать Modrinth Hosting через Yuno Launcher"
   },
   "app.hosting.update-required.download": {
     "message": "Скачать и обновить"
@@ -543,7 +543,7 @@
     "message": "Восторженный Modrinth Bot"
   },
   "app.hosting.update-required.title": {
-    "message": "Обновите Modrinth App"
+    "message": "Обновите Yuno Launcher"
   },
   "app.install.phase.downloading_content": {
     "message": "Скачивание контента"
@@ -642,7 +642,7 @@
     "message": "Изменения не отправлены"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "Вы обновили эту совместную сборку из другой установки Modrinth App. Скачайте последние изменения для продолжения управления отсюда."
+    "message": "Вы обновили эту совместную сборку из другой установки Yuno Launcher. Скачайте последние изменения для продолжения управления отсюда."
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "Скачать обновление"
@@ -1500,7 +1500,7 @@
     "message": "Отправлено из другой установки"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "Эти изменения были отправлены с другой установки Modrinth App. Неотправленные изменения к совместному контенту в этой установке будут заменены."
+    "message": "Эти изменения были отправлены с другой установки Yuno Launcher. Неотправленные изменения к совместному контенту в этой установке будут заменены."
   },
   "app.modal.update-to-play.owner-header": {
     "message": "Доступно обновление"
@@ -1809,7 +1809,7 @@
     "message": "Поделиться серверами с друзьями"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Yuno Launcher {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Переменные среды при запуске игры."
@@ -2934,7 +2934,7 @@
     "message": "Включить телеметрию"
   },
   "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "ID установки — случайный идентификатор для данной копии Modrinth App. Он не связан с именем, почтой или аккаунтом."
+    "message": "ID установки — случайный идентификатор для данной копии Yuno Launcher. Он не связан с именем, почтой или аккаунтом."
   },
   "app.settings.privacy.telemetry.installation-id.title": {
     "message": "ID установки"
@@ -2982,10 +2982,10 @@
     "message": "Сбросить"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Где Modrinth App хранит сборки и прочие файлы."
+    "message": "Где Yuno Launcher хранит сборки и прочие файлы."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Вы не можете пользоваться Modrinth App при перемещении данных. Подождите."
+    "message": "Вы не можете пользоваться Yuno Launcher при перемещении данных. Подождите."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "Все ваши файлы будут перемещены"
@@ -3048,7 +3048,7 @@
     "message": "Не удалось скопировать путь"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Каталог приложения будет перемещён в {path} при следующем открытии Modrinth App."
+    "message": "Каталог приложения будет перемещён в {path} при следующем открытии Yuno Launcher."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Каталог приложения"
@@ -3690,7 +3690,7 @@
     "message": "Перемещаем каталог приложения..."
   },
   "app.survey.body": {
-    "message": "Не хотите ответить на несколько вопросов о вашем опыте с Modrinth App?"
+    "message": "Не хотите ответить на несколько вопросов о вашем опыте с Yuno Launcher?"
   },
   "app.survey.footer": {
     "message": "Этот отзыв будет доставлен напрямую команде Modrinth и поможет разрабатывать будущие обновления!"
@@ -3846,7 +3846,7 @@
     "message": "Пропустить"
   },
   "app.welcome-screen.title": {
-    "message": "Добро пожаловать в Modrinth"
+    "message": "Добро пожаловать в Cá Con Tây Du"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
@@ -4512,7 +4512,7 @@
     "message": "Ошибка сети"
   },
   "instance.shared-instance.owner-behind.text": {
-    "message": "Версия новее отправлена с другой установки Modrinth App. Скачайте её и повторите попытку."
+    "message": "Версия новее отправлена с другой установки Yuno Launcher. Скачайте её и повторите попытку."
   },
   "instance.shared-instance.owner-behind.title": {
     "message": "Не удалось отправить изменения"

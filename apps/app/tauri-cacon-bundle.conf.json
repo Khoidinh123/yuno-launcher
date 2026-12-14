@@ -1,0 +1,7 @@
+{
+	"bundle": {
+		"useLocalToolsDir": true,
+		"targets": ["nsis"],
+		"windows": { "nsis": { "compression": "zlib" } }
+	}
+}

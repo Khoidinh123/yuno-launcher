@@ -1,10 +1,8 @@
 [workspace]
 resolver = "2"
+exclude = ["vendor/tauri-build", "vendor/tauri-winres", "vendor/tauri-plugin-http"]
 members = [
   "apps/app",
-  "apps/app-playground",
-  "apps/labrinth",
-  "apps/meta-generator",
   "packages/app-lib",
   "packages/ariadne",
   "packages/component-derive",
@@ -360,8 +358,10 @@ name = "modrinth-rust"
 # Pin the upstream Tao 0.36 upgrade until a Tauri release includes the Windows input deadlock fix.
 # https://github.com/tauri-apps/tauri/pull/15307
 [patch.crates-io]
+tauri-plugin-http = { path = "vendor/tauri-plugin-http" }
+tauri-winres = { path = "vendor/tauri-winres" }
 tauri = { git = "https://github.com/tauri-apps/tauri", rev = "7cc68e74ff6981f5c50a52a67d56c5eb2d227188" }
-tauri-build = { git = "https://github.com/tauri-apps/tauri", rev = "7cc68e74ff6981f5c50a52a67d56c5eb2d227188" }
+tauri-build = { path = "vendor/tauri-build" }
 tauri-codegen = { git = "https://github.com/tauri-apps/tauri", rev = "7cc68e74ff6981f5c50a52a67d56c5eb2d227188" }
 tauri-macros = { git = "https://github.com/tauri-apps/tauri", rev = "7cc68e74ff6981f5c50a52a67d56c5eb2d227188" }
 tauri-runtime = { git = "https://github.com/tauri-apps/tauri", rev = "7cc68e74ff6981f5c50a52a67d56c5eb2d227188" }

@@ -1,7 +1,4 @@
-#![cfg_attr(
-    all(not(debug_assertions), target_os = "windows"),
-    windows_subsystem = "windows"
-)]
+#![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 #![recursion_limit = "256"]
 
 use anyhow::Context;
@@ -79,7 +76,7 @@ fn show_window(app: tauri::AppHandle) {
 
 #[tauri::command]
 fn is_dev() -> bool {
-    cfg!(debug_assertions)
+    env::var("CACON_DEV_MODE").is_ok_and(|value| value == "1")
 }
 
 #[tauri::command]
@@ -162,7 +159,14 @@ fn main() {
 
     */
 
-    let tauri_context = tauri::generate_context!();
+    let mut tauri_context = tauri::generate_context!();
+    if let Some(directory) = env::var_os("WEBVIEW2_USER_DATA_FOLDER")
+        .filter(|value| !value.is_empty())
+    {
+        for window in &mut tauri_context.config_mut().app.windows {
+            window.data_directory = Some(std::path::PathBuf::from(&directory));
+        }
+    }
 
     let _log_guard = theseus::start_logger(&tauri_context.config().identifier);
 
@@ -325,6 +329,7 @@ fn main() {
 
     builder = builder
         .plugin(api::auth::init())
+        .plugin(api::cacon_account::init())
         .plugin(api::mr_auth::init())
         .plugin(api::onboarding_checklist::init())
         .plugin(api::import::init())

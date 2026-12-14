@@ -3,6 +3,7 @@ import { CheckIcon, RadioButtonIcon } from '@modrinth/assets'
 import { Accordion, defineMessages, useVIntl } from '@modrinth/ui'
 import { computed, onUnmounted, ref } from 'vue'
 
+import { injectCaconAccount } from '@/features/cacon-account/context'
 import { injectOnboardingChecklist } from '@/providers/onboarding-checklist'
 
 const emit = defineEmits<{
@@ -19,6 +20,7 @@ const {
 	isReady,
 	showChecklist,
 } = injectOnboardingChecklist()
+const caconAccount = injectCaconAccount()
 const collapsedCornersVisible = ref(false)
 let collapseTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -36,8 +38,8 @@ const messages = defineMessages({
 		defaultMessage: 'Sign in to Minecraft',
 	},
 	loginModrinth: {
-		id: 'onboarding-checklist.login-modrinth',
-		defaultMessage: 'Sign in to Modrinth',
+		id: 'cacon.onboarding.login',
+		defaultMessage: 'Sign in to Cá Con',
 	},
 })
 
@@ -57,8 +59,8 @@ const steps = computed(() => [
 	{
 		id: 'login-modrinth',
 		label: formatMessage(messages.loginModrinth),
-		complete: hasLoggedIntoModrinth.value,
-		action: () => emit('login-modrinth'),
+		complete: !!caconAccount.user.value,
+		action: () => caconAccount.beginLogin(),
 	},
 ])
 
@@ -84,7 +86,7 @@ onUnmounted(() => clearTimeout(collapseTimer))
 
 <template>
 	<div
-		v-if="isReady && showChecklist"
+		v-if="isReady && showChecklist && !(hasCreatedInstance && hasLoggedIntoMinecraft && caconAccount.user.value)"
 		class="border-0 border-b-[1px] border-solid border-[--brand-gradient-border] px-3 p-4"
 	>
 		<Accordion

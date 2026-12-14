@@ -73,6 +73,11 @@ const PENDING_SKIN_REFRESH_DELAY_MS = 11_000
 const DEFAULT_SKIN_SECTION_SORT_ORDER = ['Default skins', 'Modrinth Pride']
 const EARS_NOTICE_PLACEHOLDER = '__EARS_MOD_NAME__'
 const messages = defineMessages({
+	offlineSkinNotice: {
+		id: 'yuno.skins.offline-preview',
+		defaultMessage:
+			'Offline skins work in Fabric 1.21.4. Restart Minecraft after applying. Sign in to your Cá Con account to share your skin with other Yuno players on the same server.',
+	},
 	modrinthPrideSection: {
 		id: 'app.skins.section.modrinth-pride',
 		defaultMessage: 'Modrinth Pride',
@@ -346,9 +351,11 @@ const skinTexture = computedAsync(async () => {
 const capeTexture = computed(() => currentCape.value?.texture)
 const skinVariant = computed(() => selectedSkin.value?.variant)
 const skinNametag = computed(() => (appSettings.hideNametagSkinsPage ? undefined : username.value))
+const isOfflineAccount = computed(() => currentUser.value?.offline === true)
 const isSkinManagementReadOnly = computed(
 	() =>
 		!!currentUser.value &&
+		!isOfflineAccount.value &&
 		(offline.value || (authServerQuery.isError.value && !authServerQuery.isLoading.value)),
 )
 const hasPendingSkinChange = computed(
@@ -544,7 +551,7 @@ function getDefaultSkinSectionSortIndex(section: string) {
 }
 
 function changeSkin(newSkin: Skin) {
-	if (isSkinManagementReadOnly.value) return
+	if (isSkinManagementReadOnly.value && !isOfflineAccount.value) return
 
 	selectedSkin.value = newSkin
 }
@@ -1244,6 +1251,13 @@ await loadSkins()
 		</div>
 
 		<div class="pt-2">
+			<p
+				v-if="isOfflineAccount"
+				class="mb-4 rounded-xl border border-solid border-surface-5 bg-surface-2 p-4 text-sm text-secondary"
+				role="status"
+			>
+				{{ formatMessage(messages.offlineSkinNotice) }}
+			</p>
 			<VirtualSkinSectionList
 				ref="skinSectionList"
 				:saved-skins="savedSkins"

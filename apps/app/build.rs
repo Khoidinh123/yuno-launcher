@@ -8,12 +8,14 @@ fn main() {
     tauri_build::try_build(
         tauri_build::Attributes::new()
             .codegen(tauri_build::CodegenContext::new())
+            .plugin("cacon-account", InlinedPlugin::new().commands(&["cacon_session","cacon_login_start","cacon_login_poll","cacon_login_cancel","cacon_logout","cacon_request"]).default_permission(DefaultPermissionRule::AllowAllCommands))
             .plugin(
                 "auth",
                 InlinedPlugin::new()
                     .commands(&[
                         "check_reachable",
                         "login",
+                        "add_offline_user",
                         "remove_user",
                         "get_default_user",
                         "set_default_user",
@@ -219,6 +221,7 @@ fn main() {
                     .commands(&[
                         "instance_remove",
                         "instance_get",
+                        "instance_install_cacon_pack",
                         "instance_get_many",
                         "instance_get_projects",
                         "instance_get_installed_project_ids",
@@ -297,6 +300,7 @@ fn main() {
                         "instance_update_managed_modrinth_version",
                         "instance_repair_managed_modrinth",
                         "instance_run",
+                        "instance_apply_yuno_preset",
                         "instance_kill",
                         "instance_edit",
                         "instance_edit_icon",

@@ -7,7 +7,6 @@ import {
 	HeartHandshakeIcon,
 	LanguagesIcon,
 	LightBulbIcon,
-	ModrinthIcon,
 	PaintbrushIcon,
 	RefreshCwIcon,
 	Settings2Icon,
@@ -322,8 +321,8 @@ const messages = defineMessages({
 		defaultMessage: 'Downloading v{version}',
 	},
 	appVersion: {
-		id: 'app.settings.app-version',
-		defaultMessage: 'Modrinth App {version}',
+		id: 'cacon.settings.app-version',
+		defaultMessage: 'Yuno Launcher {version}',
 	},
 	macos: {
 		id: 'app.settings.operating-system.macos',
@@ -363,7 +362,7 @@ const messages = defineMessages({
 						}"
 						@click="devModeCount"
 					>
-						<ModrinthIcon aria-hidden="true" class="w-6 h-6" />
+						<img src="/cacon-logo.png" alt="Cá Con" class="w-6 h-6 rounded-md" />
 					</button>
 					<div v-if="appInfo" class="max-w-[200px]">
 						<p class="m-0">

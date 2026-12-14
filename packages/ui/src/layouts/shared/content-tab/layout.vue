@@ -1195,6 +1195,8 @@ const confirmUnlinkModal = ref<InstanceType<typeof ConfirmUnlinkModal>>()
 							</div>
 						</div>
 
+						<slot name="recommendation" />
+
 						<ContentCardTable
 							v-model:selected-ids="selectedIds"
 							class="mt-2"
@@ -1269,6 +1271,7 @@ const confirmUnlinkModal = ref<InstanceType<typeof ConfirmUnlinkModal>>()
 						</Button>
 					</template>
 				</EmptyState>
+				<slot v-if="ctx.items.value.length === 0" name="recommendation" />
 			</template>
 		</template>
 

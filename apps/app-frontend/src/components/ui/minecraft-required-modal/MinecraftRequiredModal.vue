@@ -20,6 +20,7 @@
 		</div>
 
 		<div class="flex flex-col gap-6 px-6 pb-6">
+			<OfflineAccountForm @added="offlineAdded" />
 			<div class="grid grid-cols-2 gap-2">
 				<ButtonLink href="https://support.modrinth.com" @click="modal?.hide()">
 					<MessagesSquareIcon />
@@ -64,6 +65,7 @@ import { ref } from 'vue'
 import steveImage from '@/assets/steve-look-up-left.webp'
 import { handleSevereError } from '@/composables/use-error.js'
 import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
+import OfflineAccountForm from '@/features/minecraft-accounts/offline-account-form.vue'
 import { login as loginFlow, set_default_user } from '@/helpers/auth.js'
 
 const { formatMessage } = useVIntl()
@@ -71,17 +73,17 @@ const minecraftAccounts = injectMinecraftAccounts()
 
 const messages = defineMessages({
 	header: {
-		id: 'minecraft-required.header',
-		defaultMessage: 'Minecraft required',
+		id: 'cacon.account-required.header',
+		defaultMessage: 'Minecraft account required',
 	},
 	descriptionHeader: {
-		id: 'minecraft-required.description-header',
-		defaultMessage: 'Sign in to a Microsoft account',
+		id: 'cacon.account-required.description-header',
+		defaultMessage: 'Choose a Minecraft account',
 	},
 	description: {
-		id: 'minecraft-required.description',
+		id: 'cacon.account-required.description',
 		defaultMessage:
-			'You need a Microsoft account that owns Minecraft before you can launch and play.',
+			'Use Microsoft for authenticated servers, or add an offline account for singleplayer and servers that allow it.',
 	},
 	getSupport: {
 		id: 'minecraft-required.get-support',
@@ -103,6 +105,11 @@ const messages = defineMessages({
 
 const modal = ref<InstanceType<typeof NewModal>>()
 const loadingSignIn = ref(false)
+
+async function offlineAdded() {
+	await minecraftAccounts.value?.refreshValues()
+	modal.value?.hide()
+}
 
 function show() {
 	modal.value?.show()

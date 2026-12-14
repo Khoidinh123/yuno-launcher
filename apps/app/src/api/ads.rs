@@ -21,6 +21,7 @@ pub struct AdsState {
 }
 
 const AD_LINK: &str = "https://modrinth.com/wrapper/app-ads-cookie";
+const CACON_ADS_ENABLED: bool = false;
 const APP_TITLE_BAR_HEIGHT: f32 = 48.0;
 const ADS_DEBUG_STATE_TIMEOUT: Duration = Duration::from_secs(3);
 #[cfg(any(windows, target_os = "macos"))]
@@ -479,6 +480,13 @@ pub async fn init_ads_window<R: Runtime>(
     override_shown: bool,
 ) -> crate::api::Result<()> {
     use tauri::WebviewUrl;
+
+    if !CACON_ADS_ENABLED {
+        if let Some(webview) = app.get_webview("ads-window") {
+            webview.close()?;
+        }
+        return Ok(());
+    }
 
     let state = app.state::<RwLock<AdsState>>();
     let mut state = state.write().await;

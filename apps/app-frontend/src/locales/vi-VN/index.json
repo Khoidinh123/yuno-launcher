@@ -162,7 +162,7 @@
     "message": "Ẩn tên người chơi"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Thu nhỏ Ứng dụng Modrinth khi Minecraft khởi động."
+    "message": "Thu nhỏ Yuno Launcher khi Minecraft khởi động."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Thu nhỏ ứng dụng"
@@ -204,7 +204,7 @@
     "message": "Trang chủ và nội dung"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Đưa Ứng dụng Modrinth ra phía trước khi Minecraft thoát."
+    "message": "Đưa Yuno Launcher ra phía trước khi Minecraft thoát."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Đưa ứng dụng ra trước khi Minecraft đóng"
@@ -489,7 +489,7 @@
     "message": "Chơi tiếp"
   },
   "app.hosting.update-required.description": {
-    "message": "Bạn cần cập nhật để sử dụng Modrinth Hosting qua Ứng dụng Modrinth"
+    "message": "Bạn cần cập nhật để sử dụng Modrinth Hosting qua Yuno Launcher"
   },
   "app.hosting.update-required.download": {
     "message": "Tải xuống để cập nhật"
@@ -498,7 +498,7 @@
     "message": "Bot Modrinth đang phấn khích"
   },
   "app.hosting.update-required.title": {
-    "message": "Yêu cầu cập nhật Ứng dụng Modrinth"
+    "message": "Yêu cầu cập nhật Yuno Launcher"
   },
   "app.install.phase.downloading_content": {
     "message": "Đang tải nội dung"
@@ -1584,7 +1584,7 @@
     "message": "Cũ nhất"
   },
   "app.settings.app-version": {
-    "message": "Ứng dụng Modrinth {version}"
+    "message": "Yuno Launcher {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Các biến môi trường được thiết lập khi khởi chạy một bản cài đặt."
@@ -2688,7 +2688,7 @@
     "message": "Quảng cáo giúp Modrinth duy trì hoạt động và chi trả cho nhà sáng tạo. Các đối tác của chúng tôi có thể lưu trữ hoặc truy cập cookie trong ứng dụng để cá nhân hóa quảng cáo và đo lường hiệu quả. Bạn có thể từ chối hoặc quản lý tùy chọn bên dưới."
   },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Hiển thị Ứng dụng Modrinth là hoạt động hiện tại của bạn trên Discord. Tùy chọn này không ảnh hưởng đến Rich Presence do mod thêm vào bản cài đặt. Cần khởi động lại ứng dụng."
+    "message": "Hiển thị Yuno Launcher là hoạt động hiện tại của bạn trên Discord. Tùy chọn này không ảnh hưởng đến Rich Presence do mod thêm vào bản cài đặt. Cần khởi động lại ứng dụng."
   },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
@@ -3189,7 +3189,7 @@
     "message": "Bật"
   },
   "app.survey.body": {
-    "message": "Bạn có thể dành chút thời gian trả lời vài câu hỏi về trải nghiệm với Ứng dụng Modrinth không?"
+    "message": "Bạn có thể dành chút thời gian trả lời vài câu hỏi về trải nghiệm với Yuno Launcher không?"
   },
   "app.survey.footer": {
     "message": "Phản hồi này sẽ được gửi trực tiếp tới đội ngũ Modrinth và giúp định hướng các bản cập nhật trong tương lai!"
@@ -3288,13 +3288,13 @@
     "message": "Gói tài nguyên đã đồng bộ"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Ứng dụng Modrinth v{version} đã tải xong. Tải lại để cập nhật ngay hoặc ứng dụng sẽ tự cập nhật khi bạn đóng Modrinth."
+    "message": "Yuno Launcher v{version} đã tải xong. Tải lại để cập nhật ngay hoặc ứng dụng sẽ tự cập nhật khi bạn đóng Modrinth."
   },
   "app.update-popup.body.linux": {
-    "message": "Ứng dụng Modrinth v{version} đã có sẵn. Hãy dùng trình quản lý gói để cập nhật và nhận các tính năng cùng bản sửa lỗi mới nhất!"
+    "message": "Yuno Launcher v{version} đã có sẵn. Hãy dùng trình quản lý gói để cập nhật và nhận các tính năng cùng bản sửa lỗi mới nhất!"
   },
   "app.update-popup.body.metered": {
-    "message": "Ứng dụng Modrinth v{version} hiện đã có sẵn! Vì bạn đang dùng mạng tính phí theo lưu lượng nên chúng tôi không tự động tải xuống."
+    "message": "Yuno Launcher v{version} hiện đã có sẵn! Vì bạn đang dùng mạng tính phí theo lưu lượng nên chúng tôi không tự động tải xuống."
   },
   "app.update-popup.changelog": {
     "message": "Nhật ký thay đổi"
@@ -3339,7 +3339,7 @@
     "message": "Nhấn <shortcut>N</shortcut> để tạo nhanh một bản cài đặt"
   },
   "app.welcome-screen.title": {
-    "message": "Chào mừng đến với Modrinth"
+    "message": "Welcome to Cá Con Tây Du"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
@@ -3358,6 +3358,33 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count} đang trực tuyến"
+  },
+  "cacon.nav.server": {
+    "message": "Máy chủ Cá Con · cacontaydu.online"
+  },
+  "cacon.server.copied": {
+    "message": "Đã sao chép địa chỉ"
+  },
+  "cacon.server.copy": {
+    "message": "Sao chép địa chỉ máy chủ"
+  },
+  "cacon.server.description": {
+    "message": "Tham gia cộng đồng Minecraft Cá Con."
+  },
+  "cacon.server.guide": {
+    "message": "Mở Minecraft → Chơi nhiều người → Thêm máy chủ, rồi nhập cacontaydu.online."
+  },
+  "cacon.server.library": {
+    "message": "Mở thư viện"
+  },
+  "cacon.server.page-title": {
+    "message": "Máy chủ Cá Con"
+  },
+  "cacon.server.suggested": {
+    "message": "Máy chủ gợi ý"
+  },
+  "cacon.settings.app-version": {
+    "message": "Yuno Launcher {version}"
   },
   "content.shared-instance.change-version-body": {
     "message": "Thay đổi phiên bản chỉ ảnh hưởng đến bản sao trên máy của bạn. Các bản cập nhật của bản cài đặt được chia sẻ trong tương lai có thể khôi phục hoặc thay đổi lại."
@@ -3483,7 +3510,7 @@
     "message": "Gỡ liên kết bản cài đặt được chia sẻ"
   },
   "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "Thao tác này sẽ xóa bản cài đặt được chia sẻ khỏi máy chủ Modrinth. Những người đang dùng nó trong Ứng dụng Modrinth sẽ ngừng nhận cập nhật, nhưng bản cài đặt trên máy và nội dung của bạn vẫn được giữ trên thiết bị này."
+    "message": "Thao tác này sẽ xóa bản cài đặt được chia sẻ khỏi máy chủ Modrinth. Những người đang dùng nó trong Yuno Launcher sẽ ngừng nhận cập nhật, nhưng bản cài đặt trên máy và nội dung của bạn vẫn được giữ trên thiết bị này."
   },
   "instance.action.create-shortcut": {
     "message": "Tạo lối tắt"
@@ -3890,6 +3917,9 @@
   "instance.worlds.create_shortcut": {
     "message": "Tạo lối tắt"
   },
+  "instance.worlds.desync_server": {
+    "message": "Ngừng đồng bộ"
+  },
   "instance.worlds.desync-server.description": {
     "message": "Bạn muốn giữ máy chủ này trong các bản cài đặt đã đồng bộ khác hay xóa nó khỏi chúng?"
   },
@@ -3901,9 +3931,6 @@
   },
   "instance.worlds.desync-server.title": {
     "message": "Ngừng đồng bộ máy chủ"
-  },
-  "instance.worlds.desync_server": {
-    "message": "Ngừng đồng bộ"
   },
   "instance.worlds.dont_show_on_home": {
     "message": "Không hiển thị trên Trang chủ"
@@ -4060,5 +4087,86 @@
   },
   "settings.sidebar.label.display": {
     "message": "Hiển thị"
+  },
+  "cacon.credits.title": "Credit / Tác giả",
+  "cacon.credits.developer": "NGƯỜI PHÁT TRIỂN",
+  "cacon.credits.role": "Phát triển launcher và bản mod",
+  "cacon.credits.author": "Tác giả",
+  "cacon.credits.profile": "DISCORD PROFILE · Fishcon by Cá Con",
+  "cacon.credits.community": "Cộng đồng Discord",
+  "cacon.credits.tiktok": "TikTok chính thức",
+  "cacon.pack.title": "Gợi ý gói mod fix lag Cá Con cho server",
+  "cacon.pack.description": "24 mod từ caconmod.zip · Cho cacontaydu.online · Giữ nguyên mod đã có.",
+  "cacon.pack.install": "Tải & cài gói mod",
+  "cacon.pack.installing": "Đang cài mod…",
+  "cacon.pack.version": "Chỉ hỗ trợ Minecraft 1.21.4 + Fabric. Hãy chọn đúng bản để cài.",
+  "cacon.pack.playing": "Hãy dừng Minecraft trước khi cài gói mod.",
+  "cacon.pack.locked": "Nội dung đang bị khóa hoặc bản Minecraft đang bận.",
+  "cacon.pack.result": "Đã cài: {installed, number} · Giữ mod đã có: {skipped, number} · Lỗi: {failed, number}",
+  "cacon.pack.note": "Gói có mod quay phim và shader. FPS tùy cấu hình máy và thiết lập trong game.",
+  "cacon.credits.proposer": "Người đề xuất lên ý tưởng",
+  "cacon.account.account": "Tài khoản Cá Con",
+  "cacon.account.login": "Đăng nhập bằng web Cá Con",
+  "cacon.account.profile": "Xem hồ sơ",
+  "cacon.account.friends": "Bạn bè Cá Con",
+  "cacon.account.add": "Thêm bạn",
+  "cacon.account.switch": "Chuyển tài khoản",
+  "cacon.account.logout": "Đăng xuất",
+  "cacon.account.loginTitle": "Đăng nhập Yuno Launcher",
+  "cacon.account.loginHelp": "Đăng nhập trên web Cá Con, đối chiếu mã này rồi cho phép launcher.",
+  "cacon.account.openWeb": "Mở lại website",
+  "cacon.account.waiting": "Đang chờ xác nhận trên website…",
+  "cacon.account.cancel": "Hủy",
+  "cacon.account.retry": "Thử lại",
+  "cacon.account.expired": "Yêu cầu đăng nhập đã hết hạn hoặc bị từ chối. Hãy thử lại.",
+  "cacon.account.member": "Thành viên cộng đồng Cá Con.",
+  "cacon.account.joined": "Tham gia",
+  "cacon.account.webProfile": "Mở hồ sơ trên web",
+  "cacon.account.friendHint": "Nhập tên tài khoản Cá Con của bạn bè.",
+  "cacon.account.send": "Gửi lời mời kết bạn",
+  "cacon.account.incoming": "Lời mời đến",
+  "cacon.account.outgoing": "Lời mời đã gửi",
+  "cacon.account.accept": "Chấp nhận",
+  "cacon.account.reject": "Từ chối",
+  "cacon.account.remove": "Xóa bạn",
+  "cacon.account.confirmRemove": "Xác nhận xóa",
+  "cacon.account.online": "Trực tuyến",
+  "cacon.account.offline": "Ngoại tuyến",
+  "cacon.account.empty": "Chưa có bạn bè.",
+  "cacon.account.signInFriends": "Đăng nhập Cá Con để thêm bạn và nhận lời mời.",
+  "cacon.account.refresh": "Làm mới",
+  "cacon.account.loading": "Đang tải…",
+  "cacon.account.sent": "Đã gửi lời mời kết bạn.",
+  "cacon.account.noAccount": "Đăng nhập để xem hồ sơ Cá Con của bạn.",
+  "cacon.onboarding.login": "Đăng nhập Cá Con",
+  "yuno.content.drop-hint": {
+    "message": "Kéo thả mod (.jar), gói tài nguyên hoặc shader (.zip) vào đây"
+  },
+  "yuno.content.drop-active": {
+    "message": "Thả để thêm tệp vào bản Minecraft này"
+  },
+  "yuno.performance.title": {
+    "message": "Cấu hình nhẹ"
+  },
+  "yuno.performance.description": {
+    "message": "RAM game 3 GB · 720p · 6 chunks / giới hạn 60 FPS · giảm hiệu ứng. Dùng đồ họa riêng cho bản này, ẩn launcher khi chơi. Đóng Minecraft trước khi áp dụng."
+  },
+  "yuno.performance.apply": {
+    "message": "Áp dụng cấu hình nhẹ"
+  },
+  "yuno.performance.applying": {
+    "message": "Đang áp dụng…"
+  },
+  "yuno.performance.applied": {
+    "message": "Đã áp dụng. Bạn có thể chỉnh lại trong cài đặt bản Minecraft và đồ họa trong game."
+  },
+  "yuno.performance.pending": {
+    "message": "Đã chỉnh launcher, RAM và cửa sổ. Mở rồi đóng Minecraft một lần, sau đó áp dụng lại để chỉnh đồ họa."
+  },
+  "yuno.performance.recording": {
+    "message": "Tắt mod ghi hình Flashback nếu đã cài (giữ tệp; có thể bật lại trong Mods)"
+  },
+  "yuno.skins.offline-preview": {
+    "message": "Skin offline hoạt động trên Fabric 1.21.4. Khởi động lại game sau khi áp dụng. Đăng nhập tài khoản Cá Con để người dùng Yuno cùng máy chủ thấy skin của nhau."
   }
 }

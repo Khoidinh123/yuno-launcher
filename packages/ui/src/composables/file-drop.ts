@@ -75,21 +75,13 @@ export function useFileDropTarget(options: UseFileDropTargetOptions) {
 		onFiles: (files: T[]) => void | Promise<void>,
 	) {
 		isProcessing.value = true
-		let files: T[]
 		try {
-			files = await getFiles()
+			const files = await getFiles()
+			if (files.length > 0) await onFiles(files)
 		} catch (error) {
 			options.onError?.(error)
-			return
 		} finally {
 			isProcessing.value = false
-		}
-
-		if (files.length === 0) return
-		try {
-			await onFiles(files)
-		} catch (error) {
-			options.onError?.(error)
 		}
 	}
 

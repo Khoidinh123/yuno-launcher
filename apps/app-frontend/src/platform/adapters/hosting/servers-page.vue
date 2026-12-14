@@ -1,36 +1,23 @@
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
-import { ServerStackIcon } from '@modrinth/assets'
-import { injectModrinthClient, ServersManagePageIndex } from '@modrinth/ui'
-import { useQuery } from '@tanstack/vue-query'
-import { computed } from 'vue'
-
-import { config } from '@/config'
-import { useRootBreadcrumb } from '@/shared/breadcrumbs'
-
-const stripePublishableKey = (config.stripePublishableKey as string) || ''
-
-const client = injectModrinthClient()
-
-useRootBreadcrumb({
-	slot: 'root',
-	id: 'servers',
-	label: 'Hosting',
-	to: '/hosting/manage/',
-	visual: { type: 'icon', component: ServerStackIcon },
+import { Button, defineMessages, useVIntl } from '@modrinth/ui'
+import { useRouter } from 'vue-router'
+import CaconServerCard from '@/features/cacon-server/server-card.vue'
+const router = useRouter()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	title: { id: 'cacon.server.page-title', defaultMessage: 'Cá Con server' },
+	guide: {
+		id: 'cacon.server.guide',
+		defaultMessage: 'Launch Minecraft, open Multiplayer → Add Server, and enter cacontaydu.online.',
+	},
+	library: { id: 'cacon.server.library', defaultMessage: 'Open library' },
 })
-
-const { data: products } = useQuery({
-	queryKey: ['billing', 'products'],
-	queryFn: () => client.labrinth.billing_internal.getProducts(),
-})
-
-const resolvedProducts = computed<Labrinth.Billing.Internal.Product[]>(() => products.value ?? [])
 </script>
-
 <template>
-	<ServersManagePageIndex
-		:stripe-publishable-key="stripePublishableKey"
-		:products="resolvedProducts"
-	/>
+	<main class="flex flex-col gap-6 p-8 max-w-3xl mx-auto">
+		<h1 class="m-0 text-3xl font-bold text-contrast">{{ formatMessage(messages.title) }}</h1>
+		<CaconServerCard />
+		<p class="text-secondary">{{ formatMessage(messages.guide) }}</p>
+		<Button @click="router.push('/')">{{ formatMessage(messages.library) }}</Button>
+	</main>
 </template>

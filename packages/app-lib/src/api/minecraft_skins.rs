@@ -183,6 +183,22 @@ enum PendingSkinChange {
 }
 
 impl PendingSkinChange {
+    fn credentials(&self) -> &Credentials {
+        match self {
+            Self::AddAndEquipCustom {
+                selected_credentials,
+                ..
+            }
+            | Self::Equip {
+                selected_credentials,
+                ..
+            }
+            | Self::Unequip {
+                selected_credentials,
+            } => selected_credentials,
+        }
+    }
+
     fn profile_id(&self) -> Uuid {
         match self {
             Self::AddAndEquipCustom {
@@ -349,9 +365,13 @@ pub async fn get_available_skins() -> crate::Result<Vec<Skin>> {
     let pending_unequip = pending_skin_change
         .as_ref()
         .is_some_and(PendingEffectiveSkinChange::is_unequip);
-    let pending_skin = pending_skin_change
-        .as_ref()
-        .and_then(PendingEffectiveSkinChange::skin);
+    let pending_skin = if selected_credentials.is_offline() {
+        yuno_local_skin(profile_id).await?
+    } else {
+        pending_skin_change
+            .as_ref()
+            .and_then(PendingEffectiveSkinChange::skin)
+    };
 
     let fallback_default_skin = get_fallback_default_skin()?;
     let current_skin_texture_key = pending_skin.as_ref().map_or_else(
@@ -561,6 +581,21 @@ pub async fn add_and_equip_custom_skin(
     )
     .await?;
 
+    if selected_credentials.is_offline() {
+        let skin = Skin {
+            texture_key: Arc::clone(&local_texture_key),
+            name: None,
+            section: None,
+            variant,
+            cape_id: None,
+            texture: png_util::blob_to_data_url(Bytes::clone(&texture_blob))
+                .context("Invalid local skin PNG")?,
+            source: SkinSource::Custom,
+            is_equipped: true,
+        };
+        return equip_yuno_skin(&selected_credentials, skin).await;
+    }
+
     set_pending_skin_change(PendingSkinChange::AddAndEquipCustom {
         selected_credentials,
         texture_blob: Bytes::clone(&texture_blob),
@@ -704,6 +739,10 @@ pub async fn equip_skin(skin: Skin) -> crate::Result<()> {
         .await?
         .ok_or(ErrorKind::NotLoggedIn)?;
 
+    if selected_credentials.is_offline() {
+        equip_yuno_skin(&selected_credentials, skin).await?;
+        return Ok(());
+    }
     set_pending_skin_change(PendingSkinChange::Equip {
         selected_credentials,
         skin,
@@ -986,6 +1025,11 @@ pub async fn unequip_skin() -> crate::Result<()> {
         .await?
         .ok_or(ErrorKind::NotLoggedIn)?;
 
+    if selected_credentials.is_offline() {
+        let fallback = get_fallback_default_skin()?.clone();
+        equip_yuno_skin(&selected_credentials, fallback).await?;
+        return Ok(());
+    }
     set_pending_skin_change(PendingSkinChange::Unequip {
         selected_credentials,
     })
@@ -1194,9 +1238,84 @@ async fn flush_pending_skin_change_inner(
     }
 }
 
+/// The selected local skin is exported to the launcher-owned client component.
+pub async fn yuno_local_skin(profile_id: Uuid) -> crate::Result<Option<Skin>> {
+    let state = State::get().await?;
+    let path = state
+        .directories
+        .settings_dir
+        .join("yuno-skins")
+        .join(format!("{profile_id}.json"));
+    read_yuno_skin(&path).await
+}
+
+async fn read_yuno_skin(path: &std::path::Path) -> crate::Result<Option<Skin>> {
+    let metadata = match tokio::fs::metadata(path).await {
+        Ok(value) => value,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return Ok(None);
+        }
+        Err(error) => return Err(error.into()),
+    };
+    if metadata.len() > 65536 {
+        bail!(ErrorKind::InputError(
+            "Local skin exceeds size limit".into()
+        ));
+    }
+    Ok(Some(serde_json::from_slice(&tokio::fs::read(path).await?)?))
+}
+
+async fn normalize_yuno_skin(mut skin: Skin) -> crate::Result<Skin> {
+    let bytes = png_util::normalize_skin_texture(&UrlOrBlob::Url(
+        skin.texture.as_ref().clone(),
+    ))
+    .await?;
+    let (width, height) = png_util::dimensions(&bytes)?;
+    if width != 64 || height != 64 || bytes.len() > 24576 {
+        bail!(ErrorKind::InvalidSkinTexture);
+    }
+    skin.texture =
+        png_util::blob_to_data_url(bytes).context("Invalid local skin PNG")?;
+    skin.cape_id = None;
+    skin.is_equipped = true;
+    Ok(skin)
+}
+
+async fn write_yuno_skin(
+    path: &std::path::Path,
+    skin: &Skin,
+) -> crate::Result<()> {
+    tokio::fs::create_dir_all(
+        path.parent().context("Missing local skin directory")?,
+    )
+    .await?;
+    let temp = path.with_extension("tmp");
+    tokio::fs::write(&temp, serde_json::to_vec(skin)?).await?;
+    tokio::fs::rename(temp, path).await?;
+    Ok(())
+}
+
+async fn equip_yuno_skin(
+    credentials: &Credentials,
+    skin: Skin,
+) -> crate::Result<Skin> {
+    let skin = normalize_yuno_skin(skin).await?;
+    let state = State::get().await?;
+    let path = state
+        .directories
+        .settings_dir
+        .join("yuno-skins")
+        .join(format!("{}.json", credentials.offline_profile.id));
+    write_yuno_skin(&path, &skin).await?;
+    Ok(skin)
+}
+
 async fn execute_pending_skin_change(
     change: &PendingSkinChange,
 ) -> crate::Result<()> {
+    if change.credentials().is_offline() {
+        return Ok(());
+    }
     match change {
         PendingSkinChange::AddAndEquipCustom {
             selected_credentials,
@@ -1423,4 +1542,88 @@ async fn sync_cape(
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod cacon_offline_skin_tests {
+    use super::*;
+    #[tokio::test]
+    async fn offline_skin_normalizes_and_persists_per_profile_without_mojang() {
+        let root = std::env::temp_dir()
+            .join(format!("yuno-skin-test-{}", Uuid::new_v4()));
+        let first = root.join("first.json");
+        let second = root.join("second.json");
+        let mut source = assets::DEFAULT_SKINS.first().unwrap().clone();
+        source.cape_id = Some(Uuid::new_v4());
+        let skin = normalize_yuno_skin(source).await.unwrap();
+        assert!(skin.texture.as_str().starts_with("data:image/png;base64,"));
+        assert!(skin.cape_id.is_none());
+        assert!(skin.is_equipped);
+        write_yuno_skin(&first, &skin).await.unwrap();
+        let mut other = skin.clone();
+        other.variant = MinecraftSkinVariant::Slim;
+        write_yuno_skin(&second, &other).await.unwrap();
+        assert_eq!(
+            read_yuno_skin(&first).await.unwrap().unwrap().variant,
+            skin.variant
+        );
+        assert_eq!(
+            read_yuno_skin(&second).await.unwrap().unwrap().variant,
+            MinecraftSkinVariant::Slim
+        );
+        write_yuno_skin(&first, &other).await.unwrap();
+        assert_eq!(
+            read_yuno_skin(&first).await.unwrap().unwrap().variant,
+            MinecraftSkinVariant::Slim
+        );
+        tokio::fs::write(&second, vec![0u8; 65537]).await.unwrap();
+        assert!(read_yuno_skin(&second).await.is_err());
+        tokio::fs::remove_dir_all(root).await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn legacy_offline_skin_changes_flush_without_database_network_or_retries()
+     {
+        let account = Credentials::offline("Fishcon").unwrap();
+        let profile_id = account.offline_profile.id;
+        let skin = assets::DEFAULT_SKINS.first().unwrap().clone();
+        let changes = [
+            PendingSkinChange::AddAndEquipCustom {
+                selected_credentials: Credentials::offline("Fishcon").unwrap(),
+                texture_blob: Bytes::from_static(b"legacy-offline-preview"),
+                variant: skin.variant,
+                cape_id: None,
+                local_texture_key: "offline-test".into(),
+            },
+            PendingSkinChange::Equip {
+                selected_credentials: Credentials::offline("Fishcon").unwrap(),
+                skin,
+            },
+            PendingSkinChange::Unequip {
+                selected_credentials: account,
+            },
+        ];
+        for change in changes {
+            PENDING_SKIN_CHANGE.lock().await.pending.insert(
+                profile_id,
+                PendingSkinChangeEntry {
+                    change,
+                    generation: 1,
+                },
+            );
+            flush_pending_skin_change_for_profile(profile_id)
+                .await
+                .unwrap();
+            assert!(
+                !PENDING_SKIN_CHANGE
+                    .lock()
+                    .await
+                    .pending
+                    .contains_key(&profile_id)
+            );
+            flush_pending_skin_change_for_profile(profile_id)
+                .await
+                .unwrap();
+        }
+    }
 }

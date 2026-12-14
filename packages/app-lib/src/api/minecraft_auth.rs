@@ -10,6 +10,20 @@ use crate::state::{
 };
 use crate::util::fetch::INSECURE_REQWEST_CLIENT;
 
+pub async fn add_offline_user(name: &str) -> crate::Result<Credentials> {
+    let credentials = Credentials::offline(name)?;
+    let state = State::get().await?;
+    credentials.upsert(&state.pool).await?;
+    if let Err(error) =
+        crate::onboarding_checklist::mark_logged_into_minecraft().await
+    {
+        tracing::warn!(
+            "Failed to mark offline Minecraft account setup: {error}"
+        );
+    }
+    Ok(credentials)
+}
+
 #[tracing::instrument]
 pub async fn check_reachable() -> crate::Result<()> {
     let resp = INSECURE_REQWEST_CLIENT

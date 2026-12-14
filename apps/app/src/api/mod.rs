@@ -3,6 +3,9 @@ use serde::{Serialize, Serializer};
 use theseus::error_code;
 
 pub mod auth;
+pub mod cacon_account;
+mod cacon_pack;
+mod cacon_performance;
 pub mod import;
 pub mod install;
 pub mod instance;

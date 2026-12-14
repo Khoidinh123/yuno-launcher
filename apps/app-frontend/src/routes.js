@@ -5,6 +5,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 export default new createRouter({
 	history: createWebHistory(),
 	routes: [
+        { path: '/cacon/account', name: 'Cá Con account', component: () => import('@/features/cacon-account/profile-page.vue') },
 		{
 			path: '/',
 			name: 'Home',

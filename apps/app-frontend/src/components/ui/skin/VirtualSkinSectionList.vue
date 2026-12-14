@@ -84,6 +84,7 @@ const props = defineProps<{
 	isSkinActive: (skin: Skin) => boolean
 	isAddSkinButtonDragActive: boolean
 	readOnly?: boolean
+	previewOnly?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -455,7 +456,7 @@ defineExpose({ getAddSkinButtonElement })
 								:capes="capes"
 								:selected="isSkinSelected(skin)"
 								:active="isSkinActive(skin)"
-								:disabled="readOnly"
+								:disabled="readOnly && !previewOnly"
 								:is-dragging="isDraggingSavedSkin"
 								@select="emit('select', skin)"
 							>
@@ -497,7 +498,7 @@ defineExpose({ getAddSkinButtonElement })
 								:capes="capes"
 								:selected="isSkinSelected(skin)"
 								:active="isSkinActive(skin)"
-								:disabled="readOnly"
+								:disabled="readOnly && !previewOnly"
 								:is-dragging="isDraggingSavedSkin"
 								@select="emit('select', skin)"
 							>
@@ -541,11 +542,11 @@ defineExpose({ getAddSkinButtonElement })
 						:selected="isSkinSelected(skin)"
 						:active="isSkinActive(skin)"
 						:tooltip="skin.name"
-						:disabled="readOnly"
+						:disabled="readOnly && !previewOnly"
 						:is-dragging="isDraggingSavedSkin"
 						@select="emit('select', skin)"
 					>
-						<template #overlay-buttons>
+						<template v-if="!readOnly" #overlay-buttons>
 							<Button
 								type="colored"
 								color="brand"

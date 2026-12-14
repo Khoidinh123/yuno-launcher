@@ -22,6 +22,35 @@ pub enum QuickPlayType {
     Server(ServerAddress),
 }
 
+tokio::task_local! { static CLIENT_SUPPORT: std::path::PathBuf; }
+
+/// Run with a launcher-owned Fabric client component for this launch only.
+pub async fn run_with_client_support(
+    instance_id: &str,
+    quick_play_type: QuickPlayType,
+    component: std::path::PathBuf,
+) -> crate::Result<ProcessMetadata> {
+    CLIENT_SUPPORT
+        .scope(component, run(instance_id, quick_play_type))
+        .await
+}
+
+fn append_client_support(args: &mut Vec<String>, component: &std::path::Path) {
+    let raw = component.to_string_lossy();
+    let path = raw.strip_prefix(r"\\?\").unwrap_or(&raw);
+    let separator = if cfg!(windows) { ';' } else { ':' };
+    if let Some(existing) = args
+        .iter_mut()
+        .rev()
+        .find(|arg| arg.starts_with("-Dfabric.addMods="))
+    {
+        existing.push(separator);
+        existing.push_str(path);
+    } else {
+        args.push(format!("-Dfabric.addMods={path}"));
+    }
+}
+
 async fn ensure_launch_allowed(
     instance_id: &str,
     state: &State,
@@ -98,11 +127,20 @@ async fn run_credentials(
         .or(settings.hooks.pre_launch.as_ref())
         .filter(|hook_command| !hook_command.is_empty());
 
-    let java_args = context
+    let mut java_args = context
         .launch_overrides
         .extra_launch_args
         .clone()
         .unwrap_or(settings.extra_launch_args);
+    if context.applied_content_set.game_version == "1.21.4"
+        && context.applied_content_set.loader == crate::state::ModLoader::Fabric
+    {
+        if let Ok(component) = CLIENT_SUPPORT.try_with(Clone::clone) {
+            if component.is_file() {
+                append_client_support(&mut java_args, &component);
+            }
+        }
+    }
 
     let wrapper = context
         .launch_overrides
@@ -283,7 +321,10 @@ async fn run_credentials(
         QuickPlayType::Server(_) => "QuickPlayServer",
     };
 
-    crate::minecraft_skins::flush_pending_skin_change().await?;
+    crate::minecraft_skins::flush_pending_skin_change_for_profile(
+        credentials.offline_profile.id,
+    )
+    .await?;
     let process = crate::launcher::launch_minecraft(
         &java_args,
         &launch_env_args,
@@ -405,4 +446,47 @@ pub async fn try_update_playtime_by_instance_id(
     }
 
     res
+}
+
+#[cfg(test)]
+mod yuno_support_tests {
+    use super::*;
+    #[test]
+    fn component_path_remains_one_argument_with_spaces() {
+        let mut args = vec!["-Xmx4G".into()];
+        append_client_support(
+            &mut args,
+            std::path::Path::new("C:/Games/Yuno Client/support.jar"),
+        );
+        assert_eq!(args.len(), 2);
+        assert_eq!(
+            args[1],
+            "-Dfabric.addMods=C:/Games/Yuno Client/support.jar"
+        );
+    }
+    #[test]
+    fn preserves_existing_fabric_components() {
+        let mut args = vec!["-Dfabric.addMods=existing.jar".into()];
+        append_client_support(&mut args, std::path::Path::new("support.jar"));
+        let separator = if cfg!(windows) { ';' } else { ':' };
+        assert_eq!(
+            args,
+            vec![format!(
+                "-Dfabric.addMods=existing.jar{separator}support.jar"
+            )]
+        );
+    }
+    #[tokio::test]
+    async fn launcher_component_is_scoped_to_its_own_future() {
+        assert!(CLIENT_SUPPORT.try_with(Clone::clone).is_err());
+        CLIENT_SUPPORT
+            .scope(std::path::PathBuf::from("support.jar"), async {
+                assert_eq!(
+                    CLIENT_SUPPORT.with(Clone::clone),
+                    std::path::PathBuf::from("support.jar")
+                );
+            })
+            .await;
+        assert!(CLIENT_SUPPORT.try_with(Clone::clone).is_err());
+    }
 }

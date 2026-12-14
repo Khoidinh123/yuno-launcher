@@ -101,3 +101,32 @@ apps/frontend/src/public/robots.txt
 
 packages/tooling-config/script-utils/import-sort.js
 references/
+
+/tools/state/netlify/
+
+# Local Netlify folder
+.netlify
+
+# Yuno workstation-only tools, releases, logs and credentials
+/tools/
+/release/
+/verification/*.log
+/verification/*.exe
+/verification/*.dll
+/verification/*.json
+/*.log
+/*.zip
+/.netlify/
+**/.env
+**/.env.local
+**/.env.*.local
+*.pfx
+*.p12
+*.key
+*.pem
+**/cacon-account.bin
+**/yuno-skins/
+/mods/**/build/
+/mods/**/.gradle/
+/apps/app/resources/caconmod.zip
+/apps/app/resources/yuno-client-support-*.jar

@@ -457,13 +457,40 @@ fn needs_refresh(expires: DateTime<Utc>) -> bool {
 }
 
 impl Credentials {
+    pub fn offline(name: &str) -> crate::Result<Self> {
+        anyhow::ensure!(
+            (3..=16).contains(&name.len())
+                && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'),
+            "Offline username must contain 3–16 letters, digits or underscores"
+        );
+        let identity = format!("OfflinePlayer:{name}");
+        Ok(Self {
+            offline_profile: MinecraftProfile {
+                id: uuid::Builder::from_md5_bytes(
+                    md5::compute(identity.as_bytes()).0,
+                )
+                .into_uuid(),
+                name: name.to_owned(),
+                ..MinecraftProfile::default()
+            },
+            access_token: "0".to_owned(),
+            refresh_token: "cacon:offline".to_owned(),
+            expires: Utc::now(),
+            active: true,
+        })
+    }
+
+    pub fn is_offline(&self) -> bool {
+        self.refresh_token == "cacon:offline" && self.access_token == "0"
+    }
+
     /// Refreshes the authentication tokens for this user if they are expired, or
     /// very close to expiration.
     async fn refresh(
         &mut self,
         exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
     ) -> crate::Result<()> {
-        if !needs_refresh(self.expires) {
+        if self.is_offline() || !needs_refresh(self.expires) {
             return Ok(());
         }
 
@@ -590,6 +617,9 @@ impl Credentials {
         &self,
         cache_intent: OnlineProfileCacheIntent,
     ) -> Option<Arc<MinecraftProfile>> {
+        if self.is_offline() {
+            return None;
+        }
         let max_age = cache_intent.max_age();
         let stale_profile = {
             let mut profile_cache = PROFILE_CACHE.lock().await;
@@ -916,7 +946,8 @@ impl Serialize for Credentials {
                 ),
         };
 
-        let mut ser = serializer.serialize_struct("Credentials", 5)?;
+        let mut ser = serializer.serialize_struct("Credentials", 6)?;
+        ser.serialize_field("offline", &self.is_offline())?;
         ser.serialize_field("profile", &*profile)?;
         ser.serialize_field("access_token", &self.access_token)?;
         ser.serialize_field("refresh_token", &self.refresh_token)?;
@@ -1869,4 +1900,38 @@ fn generate_oauth_challenge() -> String {
 
     let bytes: Vec<u8> = (0..64).map(|_| rng.random::<u8>()).collect();
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
+}
+
+#[cfg(test)]
+mod cacon_offline_tests {
+    use super::*;
+
+    #[test]
+    fn java_compatible_offline_identity() {
+        let account = Credentials::offline("Notch").unwrap();
+        assert_eq!(
+            account.offline_profile.id.to_string(),
+            "b50ad385-829d-3141-a216-7e7d7539ba7f"
+        );
+        assert!(account.is_offline());
+        for invalid in [
+            "",
+            "ab",
+            "longer_than_16_characters",
+            "abc def",
+            "fish/con",
+            "cácon",
+        ] {
+            assert!(Credentials::offline(invalid).is_err());
+        }
+    }
+
+    #[tokio::test]
+    async fn offline_account_needs_no_network_or_database_to_refresh() {
+        let mut account = Credentials::offline("Fishcon").unwrap();
+        let pool = sqlx::SqlitePool::connect_lazy("sqlite::memory:").unwrap();
+        account.refresh(&pool).await.unwrap();
+        assert!(account.online_profile().await.is_none());
+        assert_eq!(account.maybe_online_profile().await.name, "Fishcon");
+    }
 }

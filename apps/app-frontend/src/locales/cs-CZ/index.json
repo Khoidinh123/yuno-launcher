@@ -222,7 +222,7 @@
     "message": "Skryté príležitosti"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Zobrazit Modrinth App na popředí po opuštění Minecraftu."
+    "message": "Zobrazit Yuno Launcher na popředí po opuštění Minecraftu."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Přenést aplikaci na popředí po opuštění Minecraftu"
@@ -534,7 +534,7 @@
     "message": "Nedávno hrané"
   },
   "app.hosting.update-required.description": {
-    "message": "Musíte aktualizovat Modrinth Hosting přes Modrinth App"
+    "message": "Musíte aktualizovat Modrinth Hosting přes Yuno Launcher"
   },
   "app.hosting.update-required.download": {
     "message": "Stáhnout novou aktualizaci"
@@ -543,7 +543,7 @@
     "message": "Nadšený Modrinth Bot"
   },
   "app.hosting.update-required.title": {
-    "message": "Modrinth App potřebuje být aktualizovaná"
+    "message": "Yuno Launcher potřebuje být aktualizovaná"
   },
   "app.install.phase.downloading_content": {
     "message": "Stahování obsahu"
@@ -1506,7 +1506,7 @@
     "message": "Odesláno z jiné instalace"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "Tyto změny byly odeslány z jiné instalace Modrinth App. Neodeslané změny sdíleného obsahu v této instalaci budou nahrazeny."
+    "message": "Tyto změny byly odeslány z jiné instalace Yuno Launcher. Neodeslané změny sdíleného obsahu v této instalaci budou nahrazeny."
   },
   "app.modal.update-to-play.owner-header": {
     "message": "Aktualizace jsou k dispozici"
@@ -1815,7 +1815,7 @@
     "message": "Sdílet servery s přáteli"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Yuno Launcher {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Nastavení proměnného prostředí při spuštění instance."
@@ -2988,10 +2988,10 @@
     "message": "Změnit na výchozí"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Kde Modrinth App ukládá instalace a další soubory."
+    "message": "Kde Yuno Launcher ukládá instalace a další soubory."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Kde Modrinth App ukládá instalace a další soubory."
+    "message": "Kde Yuno Launcher ukládá instalace a další soubory."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": ""
@@ -3342,7 +3342,7 @@
     "message": "Výběr skinu"
   },
   "app.survey.body": {
-    "message": "Mohli byste prosím odpovědět na pár otázek ohledně vašich zkušeností s Modrinth App?"
+    "message": "Mohli byste prosím odpovědět na pár otázek ohledně vašich zkušeností s Yuno Launcher?"
   },
   "app.survey.footer": {
     "message": "Tato zpětná vazba půjde přímo k týmu Modrinthu a pomůže při budoucích aktualizacích!"
@@ -3357,13 +3357,13 @@
     "message": "Ahoj Modrinth uživateli!"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Stahování Modrinth App v{version} bylo dokončeno. Aktualizujte ji znovunačtením nebo se automaticky aktualizuje po zavření."
+    "message": "Stahování Yuno Launcher v{version} bylo dokončeno. Aktualizujte ji znovunačtením nebo se automaticky aktualizuje po zavření."
   },
   "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} je k dispozici. Aktualizujte ji pomocí svého správce balíčků, abyste získali nejnovější funkce a opravy!"
+    "message": "Yuno Launcher v{version} je k dispozici. Aktualizujte ji pomocí svého správce balíčků, abyste získali nejnovější funkce a opravy!"
   },
   "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} je nyní k dispozici! Protože jste v měřené síti, nebyla stažena automaticky."
+    "message": "Yuno Launcher v{version} je nyní k dispozici! Protože jste v měřené síti, nebyla stažena automaticky."
   },
   "app.update-popup.changelog": {
     "message": "Seznam změn"
@@ -3408,7 +3408,7 @@
     "message": "Stiskněte <shortcut>N</shortcut> pro rychlé vytvoření instance"
   },
   "app.welcome-screen.title": {
-    "message": "Vítejte v Modrinthu"
+    "message": "Vítejte v Cá Con Tây Duu"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "priklad.modrinth.gg"

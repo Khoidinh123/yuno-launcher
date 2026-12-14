@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "online.cacon.yuno.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "TabMixin",
+    "TickMixin",
+    "SkinMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

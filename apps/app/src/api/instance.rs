@@ -28,6 +28,7 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
         .invoke_handler(tauri::generate_handler![
             instance_remove,
             instance_get,
+            super::cacon_pack::instance_install_cacon_pack,
             instance_get_many,
             instance_list,
             instance_list_groups,
@@ -106,6 +107,7 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             instance_update_managed_modrinth_version,
             instance_repair_managed_modrinth,
             instance_run,
+            instance_apply_yuno_preset,
             instance_kill,
             instance_edit,
             instance_edit_icon,
@@ -1356,15 +1358,38 @@ pub async fn instance_get_pack_export_candidates(
 }
 
 #[tauri::command]
-pub async fn instance_run(
+pub async fn instance_run<R: Runtime>(
+    app: AppHandle<R>,
     instance_id: &str,
     server_address: Option<String>,
 ) -> Result<ProcessMetadata> {
+    let support = match super::cacon_account::prepare_tab_badge(
+        &app,
+        instance_id,
+    )
+    .await
+    {
+        Ok(component) => component,
+        Err(error) => {
+            tracing::warn!("Yuno client support unavailable: {error}");
+            None
+        }
+    };
     let quick_play = match server_address {
         Some(addr) => QuickPlayType::Server(ServerAddress::Unresolved(addr)),
         None => QuickPlayType::None,
     };
-    Ok(theseus::instance::run(instance_id, quick_play).await?)
+    Ok(match support {
+        Some(component) => {
+            theseus::instance::run_with_client_support(
+                instance_id,
+                quick_play,
+                component,
+            )
+            .await?
+        }
+        None => theseus::instance::run(instance_id, quick_play).await?,
+    })
 }
 
 #[tauri::command]
@@ -1653,5 +1678,11 @@ pub async fn instance_share_leave_remote(
     shared_instance_id: &str,
 ) -> Result<()> {
     theseus::instance::leave_remote_shared_instance(shared_instance_id).await?;
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn instance_apply_yuno_preset(instance_id: &str) -> Result<()> {
+    super::cacon_performance::apply(instance_id).await?;
     Ok(())
 }

@@ -12,12 +12,18 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
         .invoke_handler(tauri::generate_handler![
             check_reachable,
             login,
+            add_offline_user,
             remove_user,
             get_default_user,
             set_default_user,
             get_users,
         ])
         .build()
+}
+
+#[tauri::command]
+pub async fn add_offline_user(name: String) -> Result<Credentials> {
+    Ok(minecraft_auth::add_offline_user(&name).await?)
 }
 
 /// Checks if the authentication servers are reachable.

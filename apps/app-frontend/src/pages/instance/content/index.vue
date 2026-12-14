@@ -1,94 +1,134 @@
 <template>
-	<ReadyTransition :pending="loading">
-		<ContentPageLayout :highlighted-item-id="highlightedItemId">
-			<template #modals>
-				<SyncedContentModal ref="syncedContentModal" />
-				<UnknownFileWarningModal
-					ref="unknownFileWarningModal"
-					mode="mod"
-					:file-name="unknownFileName"
-					:offer-sandbox="offerSandbox"
-					@cancel="resolveUnknownFileWarning(false)"
-					@continue="handleUnknownFileContinue"
-					@sandbox="handleUnknownFileSandbox"
-				/>
-				<ShareModalWrapper
-					ref="shareModal"
-					:share-title="formatMessage(messages.shareTitle)"
-					:share-text="formatMessage(messages.shareText)"
-					:open-in-new-tab="false"
-				/>
-				<ManagedContentModal
-					ref="managedContentModal"
-					:header="managedContentModalHeader"
-					:source-name="managedContent?.card.manager.name"
-					:source-icon-url="managedContent?.card.manager.iconUrl"
-					:enable-toggle="!isServerInstance && !isSharedMember && !isContentLocked"
-					:action-disabled="isBulkOperating || isInstanceBusy"
-					override-files
-					:get-overflow-options="getOverflowOptions"
-					:switch-version="
-						isServerInstance || isSharedMember || isContentLocked ? undefined : handleSwitchVersion
-					"
-					@update:enabled="handleManagedContentToggle"
-					@bulk:enable="(items) => handleManagedContentBulkToggle(items, true)"
-					@bulk:disable="(items) => handleManagedContentBulkToggle(items, false)"
-				/>
-				<ConfirmDisableModal
-					ref="sharedDisableConfirmModal"
-					:count="pendingManagedContentDisableItems.length"
-					:item-type="formatMessage(messages.contentTypeProject)"
-					:warning="managedContentPolicy.disableWarning(pendingManagedContentDisableItems)"
-					:action-disabled="isInstanceBusy"
-					@disable="confirmPendingManagedContentDisable"
-				/>
-				<ConfirmModpackUpdateModal
-					ref="modpackUpdateConfirmModal"
-					:downgrade="isModpackUpdateDowngrade"
-					:backup-tip="
-						[displayedModpackProject?.title, pendingModpackUpdateVersion?.version_number]
-							.filter(Boolean)
-							.join(' ')
-					"
-					@confirm="handleModpackUpdateConfirm"
-					@cancel="handleModpackUpdateCancel"
-				/>
-				<ExportModal
-					v-if="projects.length > 0 && !instance.quarantined"
-					ref="exportModal"
-					:instance="instance"
-				/>
-				<ContentUpdaterModal
-					v-if="updatingProject || updatingModpack"
-					ref="contentUpdaterModal"
-					:versions="updatingProjectVersions"
-					:current-game-version="instance.game_version"
-					:current-loader="instance.loader"
-					:current-version-id="
-						updatingModpack
-							? (instance.link?.version_id ?? '')
-							: (updatingProject?.version?.id ?? '')
-					"
-					:is-app="true"
-					:project-type="updatingModpack ? 'modpack' : updatingProject?.project_type"
-					:project-icon-url="
-						updatingModpack ? displayedModpackProject?.icon_url : updatingProject?.project?.icon_url
-					"
-					:project-name="
-						updatingModpack
-							? (displayedModpackProject?.title ?? formatMessage(commonMessages.modpackLabel))
-							: (updatingProject?.project?.title ?? updatingProject?.file_name)
-					"
-					:loading="loadingVersions"
-					:loading-changelog="loadingChangelog"
-					@update="handleModalUpdate"
-					@cancel="resetUpdateState"
-					@version-select="handleVersionSelect"
-					@version-hover="handleVersionHover"
-				/>
-			</template>
-		</ContentPageLayout>
-	</ReadyTransition>
+	<ContentFileDrop
+		:disabled="
+			isContentLocked ||
+			isInstanceBusy ||
+			isInstallingFiles ||
+			instancePage.loading.value ||
+			loading
+		"
+		@paths="installFilesFromPaths"
+		@pick="handleUploadFiles"
+	>
+		<ReadyTransition :pending="loading">
+			<ContentPageLayout :highlighted-item-id="highlightedItemId">
+				<template #recommendation>
+					<LowEndPreset
+						v-if="!isServerInstance"
+						:instance-id="instance.id"
+						:disabled="
+							instancePage.playing.value ||
+							instancePage.loading.value ||
+							isInstanceBusy ||
+							isContentLocked ||
+							isInstallingFiles
+						"
+						@applied="refreshAfterPreset"
+					/>
+					<CaconPackSuggestion
+						v-if="!isServerInstance"
+						:instance-id="instance.id"
+						:game-version="instance.game_version"
+						:loader="instance.loader"
+						:playing="instancePage.playing.value"
+						:locked="isContentLocked"
+						:busy="isInstanceBusy"
+						@installed="contentQuery.refetch()"
+					/>
+				</template>
+				<template #modals>
+					<SyncedContentModal ref="syncedContentModal" />
+					<UnknownFileWarningModal
+						ref="unknownFileWarningModal"
+						mode="mod"
+						:file-name="unknownFileName"
+						:offer-sandbox="offerSandbox"
+						@cancel="resolveUnknownFileWarning(false)"
+						@continue="handleUnknownFileContinue"
+						@sandbox="handleUnknownFileSandbox"
+					/>
+					<ShareModalWrapper
+						ref="shareModal"
+						:share-title="formatMessage(messages.shareTitle)"
+						:share-text="formatMessage(messages.shareText)"
+						:open-in-new-tab="false"
+					/>
+					<ManagedContentModal
+						ref="managedContentModal"
+						:header="managedContentModalHeader"
+						:source-name="managedContent?.card.manager.name"
+						:source-icon-url="managedContent?.card.manager.iconUrl"
+						:enable-toggle="!isServerInstance && !isSharedMember && !isContentLocked"
+						:action-disabled="isBulkOperating || isInstanceBusy"
+						override-files
+						:get-overflow-options="getOverflowOptions"
+						:switch-version="
+							isServerInstance || isSharedMember || isContentLocked
+								? undefined
+								: handleSwitchVersion
+						"
+						@update:enabled="handleManagedContentToggle"
+						@bulk:enable="(items) => handleManagedContentBulkToggle(items, true)"
+						@bulk:disable="(items) => handleManagedContentBulkToggle(items, false)"
+					/>
+					<ConfirmDisableModal
+						ref="sharedDisableConfirmModal"
+						:count="pendingManagedContentDisableItems.length"
+						:item-type="formatMessage(messages.contentTypeProject)"
+						:warning="managedContentPolicy.disableWarning(pendingManagedContentDisableItems)"
+						:action-disabled="isInstanceBusy"
+						@disable="confirmPendingManagedContentDisable"
+					/>
+					<ConfirmModpackUpdateModal
+						ref="modpackUpdateConfirmModal"
+						:downgrade="isModpackUpdateDowngrade"
+						:backup-tip="
+							[displayedModpackProject?.title, pendingModpackUpdateVersion?.version_number]
+								.filter(Boolean)
+								.join(' ')
+						"
+						@confirm="handleModpackUpdateConfirm"
+						@cancel="handleModpackUpdateCancel"
+					/>
+					<ExportModal
+						v-if="projects.length > 0 && !instance.quarantined"
+						ref="exportModal"
+						:instance="instance"
+					/>
+					<ContentUpdaterModal
+						v-if="updatingProject || updatingModpack"
+						ref="contentUpdaterModal"
+						:versions="updatingProjectVersions"
+						:current-game-version="instance.game_version"
+						:current-loader="instance.loader"
+						:current-version-id="
+							updatingModpack
+								? (instance.link?.version_id ?? '')
+								: (updatingProject?.version?.id ?? '')
+						"
+						:is-app="true"
+						:project-type="updatingModpack ? 'modpack' : updatingProject?.project_type"
+						:project-icon-url="
+							updatingModpack
+								? displayedModpackProject?.icon_url
+								: updatingProject?.project?.icon_url
+						"
+						:project-name="
+							updatingModpack
+								? (displayedModpackProject?.title ?? formatMessage(commonMessages.modpackLabel))
+								: (updatingProject?.project?.title ?? updatingProject?.file_name)
+						"
+						:loading="loadingVersions"
+						:loading-changelog="loadingChangelog"
+						@update="handleModalUpdate"
+						@cancel="resetUpdateState"
+						@version-select="handleVersionSelect"
+						@version-hover="handleVersionHover"
+					/>
+				</template>
+			</ContentPageLayout>
+		</ReadyTransition>
+	</ContentFileDrop>
 </template>
 
 <script setup lang="ts">
@@ -123,9 +163,12 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { open } from '@tauri-apps/plugin-dialog'
 import { openUrl } from '@tauri-apps/plugin-opener'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
+import ContentFileDrop from '@/features/instances/content-file-drop.vue'
+import LowEndPreset from '@/features/instances/low-end-preset.vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import CaconPackSuggestion from '@/features/cacon-server/pack-suggestion.vue'
 import ExportModal from '@/components/ui/ExportModal.vue'
 import SyncedContentModal from '@/components/ui/instance/SyncedContentModal.vue'
 import ShareModalWrapper from '@/components/ui/modal/ShareModalWrapper.vue'
@@ -152,7 +195,6 @@ import {
 	update_managed_modrinth_version,
 } from '@/helpers/instance'
 import { type InstanceContentData, loadInstanceContentData } from '@/helpers/instance-content'
-import { listenNativeDragDrop } from '@/helpers/native-drag-drop'
 import { get as getSettings, set as setSettings } from '@/helpers/settings'
 import { set_synced_pack_enabled, syncedPackKeys } from '@/helpers/synced-packs'
 import type { CacheBehaviour } from '@/helpers/types'
@@ -364,7 +406,7 @@ const pendingManagedContentDisableItems = ref<ContentItem[]>([])
 const unknownFileWarningModal = ref<InstanceType<typeof UnknownFileWarningModal> | null>()
 const unknownFileName = ref('')
 let resolveUnknownFileConfirmation: ((confirmed: boolean) => void) | null = null
-let isInstallingFiles = false
+const isInstallingFiles = ref(false)
 
 const modpackContentEnabled = computed(
 	() =>
@@ -739,6 +781,11 @@ async function handleBrowseContent() {
 	await instancePage.browseContent(instance.value.loader === 'vanilla' ? 'resourcepack' : 'mod')
 }
 
+async function refreshAfterPreset() {
+	await instancePage.refreshInstance()
+	await contentQuery.refetch()
+}
+
 async function handleUploadFiles() {
 	if (!instance.value || instance.value.content_locked) return
 	const files = await open({ multiple: true })
@@ -752,31 +799,34 @@ async function handleUploadFiles() {
 }
 
 async function installFilesFromPaths(paths: string[]) {
-	if (isInstallingFiles) return
-	isInstallingFiles = true
+	if (isInstallingFiles.value || isContentLocked.value || isInstanceBusy.value) return
+	isInstallingFiles.value = true
 	try {
 		await addFilesFromPaths(paths)
 	} finally {
-		isInstallingFiles = false
+		isInstallingFiles.value = false
 	}
 }
 
 async function addFilesFromPaths(paths: string[]) {
 	if (!instance.value || paths.length === 0) return
-	const selectedFiles = paths.map((path) => ({
+	const selectedFiles = [...new Set(paths)].map((path) => ({
 		path,
 		filename: path.split(/[\\/]/).pop() ?? path,
 	}))
 
-	const fileRecognition = await Promise.all(
-		selectedFiles.map(async ({ path }) => {
-			try {
-				return await is_file_on_modrinth(path)
-			} catch {
-				return true
-			}
-		}),
-	)
+	const fileRecognition: boolean[] = []
+	for (const { path } of selectedFiles) {
+		if (!appSettings.warnOnUnknownModpacks) {
+			fileRecognition.push(true)
+			continue
+		}
+		try {
+			fileRecognition.push(await is_file_on_modrinth(path))
+		} catch {
+			fileRecognition.push(false)
+		}
+	}
 
 	const confirmedFiles: Array<{ path: string; filename: string }> = []
 	for (const [index, { path, filename }] of selectedFiles.entries()) {
@@ -786,19 +836,16 @@ async function addFilesFromPaths(paths: string[]) {
 		confirmedFiles.push({ path, filename })
 	}
 
-	const addedFiles = (
-		await Promise.all(
-			confirmedFiles.map(async ({ path, filename }) => {
-				try {
-					const installedPath = await add_project_from_path(instance.value.id, path)
-					return { filename, installedPath }
-				} catch (error) {
-					handleError(error as Error)
-					return null
-				}
-			}),
-		)
-	).filter((result): result is { filename: string; installedPath: string } => result !== null)
+	const addedFiles: Array<{ filename: string; installedPath: string }> = []
+	for (const { path, filename } of confirmedFiles) {
+		try {
+			const installedPath = await add_project_from_path(instance.value.id, path)
+			addedFiles.push({ filename, installedPath })
+		} catch (error) {
+			handleError(error as Error)
+		}
+	}
+
 	const uniqueAddedFiles = [
 		...new Map(addedFiles.map((file) => [file.installedPath, file])).values(),
 	]
@@ -1803,8 +1850,6 @@ provideContentManager({
 	searchQueryParam: 'q',
 })
 
-type UnlistenFn = () => void
-
 const initialContentReady = loadInitialContent()
 void initialContentReady.then(restoreManagedContentModalState).catch(handleError)
 
@@ -1851,9 +1896,6 @@ const removeBeforeEach = router.beforeEach(() => {
 	savedModalState = state ?? null
 })
 
-let isUnmounted = false
-let unlistenDragDrop: UnlistenFn | null = null
-
 useAppEvent('instance', async (event) => {
 	if (
 		instance.value &&
@@ -1865,23 +1907,6 @@ useAppEvent('instance', async (event) => {
 	) {
 		await initProjects()
 	}
-})
-
-onMounted(() => {
-	void listenNativeDragDrop(async (event) => {
-		if (event.type !== 'drop' || !instance.value || isInstanceBusy.value) return
-
-		await installFilesFromPaths(event.paths.filter((file) => !file.endsWith('.mrpack')))
-	})
-		.then((unlisten) => {
-			if (isUnmounted) {
-				unlisten()
-				return
-			}
-
-			unlistenDragDrop = unlisten
-		})
-		.catch(handleError)
 })
 
 watch(
@@ -1914,8 +1939,6 @@ watch(
 )
 
 onUnmounted(() => {
-	isUnmounted = true
 	removeBeforeEach()
-	unlistenDragDrop?.()
 })
 </script>

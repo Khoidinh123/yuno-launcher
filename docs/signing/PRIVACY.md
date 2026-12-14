@@ -1,0 +1,39 @@
+# Privacy and network inventory for the SignPath application
+
+Draft based on Yuno 12 source; this is not a declaration that the application is network-free. Last reviewed: 2026-12-15.
+
+## Local data
+
+The launcher stores Minecraft instances, mods, settings, logs, selected Minecraft account data, and local skin selections under its application data directory. The existing identifier `CaconModrinthLauncher` is retained for compatibility. An offline Minecraft account stores a chosen local name/profile; it does not itself authenticate a Microsoft account.
+
+On Windows the Cá Con community session is encrypted with Windows DPAPI before storage. The launcher's community bearer token is not passed to Minecraft. The internal Fabric client receives a separate limited-lifetime badge/skin session and the selected local skin.
+
+## Cá Con account service
+
+The community service is https://cacontaydu-accounts.netlify.app, hosted using Netlify Functions and Netlify Blobs. Signing into this service is separate from signing into Minecraft.
+
+Registration transmits the chosen community username and password over HTTPS. The backend stores a salted scrypt password record, not the plaintext password. It also stores account records, hashed sessions, device authorization requests, friend relationships, rate-limit counters, and presence records. Web sessions expire after seven days; launcher sessions may last up to thirty days. Sign-out revokes the applicable session.
+
+The deployed account service and its own retention/access policy must be reviewed separately. Persistent user accounts and shared skin blobs do not currently have a documented automatic expiry; do not claim all stored data is deleted when presence expires.
+
+## Shared skins and TAB badges
+
+When a user signs into Cá Con and starts a compatible Fabric 1.21.4 instance, the launcher can submit the chosen Minecraft name and skin PNG/model to the Cá Con service. The internal client sends a server scope and names of players visible on that server to resolve other active Yuno users. Presence is refreshed periodically. The server scope is a fingerprint; do not describe it as making server identity anonymous.
+
+Peer skin access is checked against active sessions on the same server scope. Presence expires without refresh. The cosmetic Minecraft name is not verified ownership of a paid Minecraft account and is not an authorization mechanism for a server. Local offline skins can work without the community service; visibility to other users requires that service.
+
+Users can choose not to sign into Cá Con, sign out, or avoid the compatible internal client component by using an instance without that support. A per-feature shared-presence/skin opt-out for users who remain signed in has not yet been verified and must not be advertised as available.
+
+## Upstream and external services
+
+Yuno retains upstream code that may contact Modrinth for browsing/downloading content, Mojang/Microsoft for the optional official Minecraft sign-in and downloads, and loader/mod distribution hosts. Removing public Modrinth branding or advertisements does not remove all upstream network requests.
+
+The source still initializes upstream analytics according to the `telemetry` setting. Review the effective default, events, endpoints, and the settings UI before making a final disclosure. Also audit any crash/error reporting and third-party frontend integrations rather than claiming these are absent.
+
+Minecraft itself and third-party mods can contact additional services under their respective policies. Their network behavior and licenses are not changed by signing Yuno.
+
+## Contact and release requirement
+
+The project contact is the maintainer's GitHub account [Khoidinh123](https://github.com/Khoidinh123) or the [Cá Con Discord](https://discord.gg/cacontaydu). Do not publish the maintainer's private application email by default.
+
+Before requesting production signing, complete this inventory, publish an accurate end-user privacy policy, display it during installation, and provide the relevant installation opt-outs required by SignPath. These items are currently pending.

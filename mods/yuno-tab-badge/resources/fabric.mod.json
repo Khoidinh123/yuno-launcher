@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "yuno_tab_badge",
+  "version": "1.1.0",
+  "name": "Yuno Launcher Client Support",
+  "description": "Launcher-managed Cá Con TAB badge and shared offline skins.",
+  "environment": "client",
+  "license": "GPL-3.0-only",
+  "mixins": [
+    "yuno-badge.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.4",
+    "java": ">=21"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": [
+        "library"
+      ]
+    }
+  }
+}

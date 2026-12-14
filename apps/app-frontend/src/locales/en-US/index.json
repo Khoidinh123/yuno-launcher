@@ -165,7 +165,7 @@
     "message": "Hide nametag"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimize Modrinth App when Minecraft starts."
+    "message": "Minimize Yuno Launcher when Minecraft starts."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimize app"
@@ -222,7 +222,7 @@
     "message": "Hidden instances"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Bring Modrinth App to the foreground when Minecraft exits."
+    "message": "Bring Yuno Launcher to the foreground when Minecraft exits."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Refocus app when Minecraft closes"
@@ -534,7 +534,7 @@
     "message": "Jump in"
   },
   "app.hosting.update-required.description": {
-    "message": "You need to update to use Modrinth Hosting through the Modrinth App"
+    "message": "You need to update to use Modrinth Hosting through the Yuno Launcher"
   },
   "app.hosting.update-required.download": {
     "message": "Download to update"
@@ -543,7 +543,7 @@
     "message": "Excited Modrinth Bot"
   },
   "app.hosting.update-required.title": {
-    "message": "Modrinth App update required"
+    "message": "Yuno Launcher update required"
   },
   "app.install.phase.downloading_content": {
     "message": "Downloading content"
@@ -642,7 +642,7 @@
     "message": "Your changes haven't been shared yet"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "You pushed an update to this shared instance from another Modrinth App installation. Download the latest changes to keep managing it from here."
+    "message": "You pushed an update to this shared instance from another Yuno Launcher installation. Download the latest changes to keep managing it from here."
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "Download update"
@@ -1416,7 +1416,7 @@
     "message": "Unpublish and leave {count} shared instances"
   },
   "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {This deletes the shared instance from Modrinth's servers. People using it in the Modrinth App will stop receiving updates, and it will be removed from your library.} other {This deletes these shared instances from Modrinth's servers. People using them in the Modrinth App will stop receiving updates, and they will be removed from your library.}}"
+    "message": "{count, plural, one {This deletes the shared instance from Modrinth's servers. People using it in the Yuno Launcher will stop receiving updates, and it will be removed from your library.} other {This deletes these shared instances from Modrinth's servers. People using them in the Yuno Launcher will stop receiving updates, and they will be removed from your library.}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
     "message": "{count, plural, one {Unpublishing shared instance} other {Unpublishing # shared instances}}"
@@ -1533,7 +1533,7 @@
     "message": "Pushed from another installation"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "These changes were pushed from another Modrinth App installation. Unpushed changes to shared content on this installation will be replaced."
+    "message": "These changes were pushed from another Yuno Launcher installation. Unpushed changes to shared content on this installation will be replaced."
   },
   "app.modal.update-to-play.owner-header": {
     "message": "Update available"
@@ -1573,9 +1573,6 @@
   },
   "app.nav.modrinth-account": {
     "message": "Modrinth account"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
   },
   "app.nav.remove-account": {
     "message": "Remove account"
@@ -1843,9 +1840,6 @@
   },
   "app.server-sharing-update.title": {
     "message": "Share servers with friends"
-  },
-  "app.settings.app-version": {
-    "message": "Modrinth App {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Environment variables set when launching an instance."
@@ -2958,7 +2952,7 @@
     "message": "Ads make Modrinth possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance. You can opt out or manage your preferences below."
   },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Show Modrinth App as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart."
+    "message": "Show Yuno Launcher as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart."
   },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
@@ -3018,10 +3012,10 @@
     "message": "Change to default"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Where Modrinth App stores instances and other files."
+    "message": "Where Yuno Launcher stores instances and other files."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "You won't be able to use Modrinth App while we move your data. This may take a while."
+    "message": "You won't be able to use Yuno Launcher while we move your data. This may take a while."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "All your files will be moved"
@@ -3084,7 +3078,7 @@
     "message": "Failed to copy path"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Your app directory will move to {path} the next time Modrinth App opens."
+    "message": "Your app directory will move to {path} the next time Yuno Launcher opens."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "App directory"
@@ -3726,7 +3720,7 @@
     "message": "Moving your app directory..."
   },
   "app.survey.body": {
-    "message": "Would you mind answering a few questions about your experience with Modrinth App?"
+    "message": "Would you mind answering a few questions about your experience with Yuno Launcher?"
   },
   "app.survey.footer": {
     "message": "This feedback will go directly to the Modrinth team and help guide future updates!"
@@ -3825,13 +3819,13 @@
     "message": "Synced resource packs"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} has finished downloading. Reload to update now, or automatically when you close Modrinth App."
+    "message": "Yuno Launcher v{version} has finished downloading. Reload to update now, or automatically when you close Yuno Launcher."
   },
   "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} is available. Use your package manager to update for the latest features and fixes!"
+    "message": "Yuno Launcher v{version} is available. Use your package manager to update for the latest features and fixes!"
   },
   "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} is available now! Since you're on a metered network, we didn't automatically download it."
+    "message": "Yuno Launcher v{version} is available now! Since you're on a metered network, we didn't automatically download it."
   },
   "app.update-popup.changelog": {
     "message": "Changelog"
@@ -3882,7 +3876,7 @@
     "message": "Skip"
   },
   "app.welcome-screen.title": {
-    "message": "Welcome to Modrinth"
+    "message": "Welcome to Cá Con Tây Du"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
@@ -3901,6 +3895,111 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count} online"
+  },
+  "cacon.account-required.description": {
+    "message": "Use Microsoft for authenticated servers, or add an offline account for singleplayer and servers that allow it."
+  },
+  "cacon.account-required.description-header": {
+    "message": "Choose a Minecraft account"
+  },
+  "cacon.account-required.header": {
+    "message": "Minecraft account required"
+  },
+  "cacon.account.add": {
+    "message": "Add account"
+  },
+  "cacon.account.offline": {
+    "message": "Add offline account"
+  },
+  "cacon.account.offline-hint": {
+    "message": "For singleplayer and servers that allow offline accounts. Use 3–16 letters, digits or underscores."
+  },
+  "cacon.account.offline-label": {
+    "message": "Offline account"
+  },
+  "cacon.account.username": {
+    "message": "Minecraft username"
+  },
+  "cacon.credits.author": {
+    "message": "Author"
+  },
+  "cacon.credits.community": {
+    "message": "Discord community"
+  },
+  "cacon.credits.developer": {
+    "message": "DEVELOPER"
+  },
+  "cacon.credits.profile": {
+    "message": "DISCORD PROFILE · Fishcon by Cá Con"
+  },
+  "cacon.credits.proposer": {
+    "message": "Idea proposer"
+  },
+  "cacon.credits.role": {
+    "message": "Launcher & mod development"
+  },
+  "cacon.credits.tiktok": {
+    "message": "Official TikTok"
+  },
+  "cacon.credits.title": {
+    "message": "Credits"
+  },
+  "cacon.nav.server": {
+    "message": "Cá Con · cacontaydu.online"
+  },
+  "cacon.onboarding.login": {
+    "message": "Sign in to Cá Con"
+  },
+  "cacon.pack.description": {
+    "message": "24 mods from caconmod.zip · For cacontaydu.online · Keeps existing mods."
+  },
+  "cacon.pack.install": {
+    "message": "Download & install"
+  },
+  "cacon.pack.installing": {
+    "message": "Installing mods…"
+  },
+  "cacon.pack.locked": {
+    "message": "Content is locked or the instance is busy."
+  },
+  "cacon.pack.note": {
+    "message": "Includes recording and shader mods. FPS depends on your hardware and game settings."
+  },
+  "cacon.pack.playing": {
+    "message": "Stop Minecraft before installing this bundle."
+  },
+  "cacon.pack.result": {
+    "message": "Installed: {installed, number} · Existing mods kept: {skipped, number} · Failed: {failed, number}"
+  },
+  "cacon.pack.title": {
+    "message": "Cá Con server performance mod bundle"
+  },
+  "cacon.pack.version": {
+    "message": "Requires Minecraft 1.21.4 + Fabric. Select a matching instance to install."
+  },
+  "cacon.server.copied": {
+    "message": "Address copied"
+  },
+  "cacon.server.copy": {
+    "message": "Copy server address"
+  },
+  "cacon.server.description": {
+    "message": "Join the Cá Con Minecraft community."
+  },
+  "cacon.server.guide": {
+    "message": "Launch Minecraft, open Multiplayer → Add Server, and enter cacontaydu.online."
+  },
+  "cacon.server.library": {
+    "message": "Open library"
+  },
+  "cacon.server.page-title": {
+    "message": "Cá Con server"
+  },
+  "cacon.server.suggested": {
+    "message": "Suggested server"
+  },
+  "cacon.settings.app-version": {
+    "message": "Yuno Launcher {version}"
   },
   "content.shared-instance.change-version-body": {
     "message": "Changing the version only changes your local copy. Future shared instance updates may restore or change it again."
@@ -4098,7 +4197,7 @@
     "message": "Unlink shared instance"
   },
   "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "This deletes the shared instance from Modrinth's servers. People using it in the Modrinth App will stop receiving updates, but your local instance and its content will stay on this device."
+    "message": "This deletes the shared instance from Modrinth's servers. People using it in the Yuno Launcher will stop receiving updates, but your local instance and its content will stay on this device."
   },
   "instance.action.create-shortcut": {
     "message": "Create shortcut"
@@ -4551,7 +4650,7 @@
     "message": "Network error"
   },
   "instance.shared-instance.owner-behind.text": {
-    "message": "A newer version was pushed from another Modrinth App installation. Download it, then try again."
+    "message": "A newer version was pushed from another Yuno Launcher installation. Download it, then try again."
   },
   "instance.shared-instance.owner-behind.title": {
     "message": "Couldn't push update"
@@ -4691,12 +4790,6 @@
   "minecraft-account.sign-in": {
     "message": "Sign in to Minecraft"
   },
-  "minecraft-required.description": {
-    "message": "You need a Microsoft account that owns Minecraft before you can launch and play."
-  },
-  "minecraft-required.description-header": {
-    "message": "Sign in to a Microsoft account"
-  },
   "minecraft-required.dont-have-account": {
     "message": "Don’t have an account?"
   },
@@ -4705,9 +4798,6 @@
   },
   "minecraft-required.get-support": {
     "message": "Get support"
-  },
-  "minecraft-required.header": {
-    "message": "Minecraft required"
   },
   "minecraft-required.sign-in": {
     "message": "Sign in to Microsoft"
@@ -4751,9 +4841,6 @@
   "onboarding-checklist.login-minecraft": {
     "message": "Sign in to Minecraft"
   },
-  "onboarding-checklist.login-modrinth": {
-    "message": "Sign in to Modrinth"
-  },
   "onboarding-checklist.title": {
     "message": "Getting started"
   },
@@ -4795,5 +4882,35 @@
   },
   "settings.sidebar.label.display": {
     "message": "Display"
+  },
+  "yuno.content.drop-active": {
+    "message": "Release to add files to this instance"
+  },
+  "yuno.content.drop-hint": {
+    "message": "Drop mod (.jar) or resource pack / shader (.zip) files here"
+  },
+  "yuno.performance.applied": {
+    "message": "Preset applied. You can change these options in instance settings and Minecraft video settings."
+  },
+  "yuno.performance.apply": {
+    "message": "Apply lightweight preset"
+  },
+  "yuno.performance.applying": {
+    "message": "Applying…"
+  },
+  "yuno.performance.description": {
+    "message": "3 GB game RAM · 720p · 6 chunks / 60 FPS limit · fewer effects. Uses local video settings and hides the launcher while playing. Close Minecraft before applying."
+  },
+  "yuno.performance.pending": {
+    "message": "Launcher, memory and window settings applied. Start and close Minecraft once, then apply again to set video options."
+  },
+  "yuno.performance.recording": {
+    "message": "Disable Flashback recording mod if installed (keeps the file; enable it again in Mods)"
+  },
+  "yuno.performance.title": {
+    "message": "Cấu hình nhẹ"
+  },
+  "yuno.skins.offline-preview": {
+    "message": "Offline skins work in Fabric 1.21.4. Restart Minecraft after applying. Sign in to your Cá Con account to share your skin with other Yuno players on the same server."
   }
 }

@@ -30,7 +30,11 @@
 					<span class="truncate w-full text-left">{{
 						selectedAccount ? selectedAccount.profile.name : formatMessage(messages.selectAccount)
 					}}</span>
-					<span class="text-secondary text-xs">{{ formatMessage(messages.minecraftAccount) }}</span>
+					<span class="text-secondary text-xs">{{
+						formatMessage(
+							selectedAccount?.offline ? messages.offlineAccount : messages.minecraftAccount,
+						)
+					}}</span>
 				</div>
 			</div>
 		</template>
@@ -83,6 +87,7 @@
 			</div>
 		</div>
 	</Accordion>
+	<OfflineAccountForm @added="setAccount" />
 </template>
 
 <script setup lang="ts">
@@ -119,6 +124,8 @@ import type { Skin } from '@/helpers/skins'
 import { get_available_skins } from '@/helpers/skins'
 import { renderSkinHead } from '@/platform/app-lib/skins/commands'
 
+import OfflineAccountForm from './offline-account-form.vue'
+
 const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
 
@@ -127,6 +134,7 @@ const emit = defineEmits<{
 }>()
 
 type MinecraftCredential = {
+	offline?: boolean
 	profile: {
 		id: string
 		name: string
@@ -159,6 +167,11 @@ async function refreshValues() {
 	accounts.value.sort((a, b) => (a.profile?.name ?? '').localeCompare(b.profile?.name ?? ''))
 
 	try {
+		if (accounts.value.find((account) => account.profile.id === defaultUser.value)?.offline) {
+			equippedSkin.value = null
+			equippedHeadUrl.value = undefined
+			return
+		}
 		const skins = await get_available_skins()
 		equippedSkin.value = skins.find((skin) => skin.is_equipped) ?? null
 
@@ -259,6 +272,10 @@ useAppEvent('process', async (e) => {
 })
 
 const messages = defineMessages({
+	offlineAccount: {
+		id: 'cacon.account.offline-label',
+		defaultMessage: 'Offline account',
+	},
 	notSignedIn: {
 		id: 'minecraft-account.not-signed-in',
 		defaultMessage: 'Not signed in',

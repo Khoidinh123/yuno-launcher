@@ -18,7 +18,7 @@ impl DiscordGuard {
     /// Initialize discord IPC client, and attempt to connect to it
     /// If it fails, it will still return a DiscordGuard, but the client will be unconnected
     pub fn init() -> crate::Result<DiscordGuard> {
-        let dipc = DiscordIpcClient::new("1123683254248148992");
+        let dipc = DiscordIpcClient::new("1576224980448968824");
 
         Ok(DiscordGuard {
             client: Arc::new(RwLock::new(dipc)),
@@ -71,10 +71,10 @@ impl DiscordGuard {
             return Ok(());
         }
 
-        let activity = Activity::new().state(msg).assets(
+        let activity = Activity::new().details("Yuno Launcher").state(msg).assets(
             Assets::new()
-                .large_image("modrinth_simple")
-                .large_text("Modrinth Logo"),
+                .large_image("https://cdn.discordapp.com/app-icons/1576224980448968824/eb5e40e84144ead66a33f68b2f29b7d0.png?size=256")
+                .large_text("Yuno Launcher"),
         );
 
         // Attempt to set the activity
@@ -143,8 +143,12 @@ impl DiscordGuard {
             )
             .await?;
         } else {
-            self.set_activity("Idling...", reconnect_if_fail, pool)
-                .await?;
+            self.set_activity(
+                "Đang ở Yuno Launcher",
+                reconnect_if_fail,
+                pool,
+            )
+            .await?;
         }
         Ok(())
     }

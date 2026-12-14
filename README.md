@@ -1,54 +1,36 @@
-<picture>
-	<source media="(prefers-color-scheme: light)" srcset=".github/assets/monorepo_cover_light.png">
-	<img alt="Modrinth Monorepo Cover" src=".github/assets/monorepo_cover.png">
-</picture>
+# Yuno Launcher
 
-![Issues](https://img.shields.io/github/issues-raw/Modrinth/code?color=c78aff&label=issues&style=for-the-badge)
-![Pull Requests](https://img.shields.io/github/issues-pr-raw/Modrinth/code?color=c78aff&label=PRs&style=for-the-badge)
-![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=c78aff&label=contributors&style=for-the-badge)
-![Lines of Code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge?style=flat&logoColor=white&color=c78aff&style=for-the-badge)
-![Commit Activity](https://img.shields.io/github/commit-activity/m/Modrinth/code?color=c78aff&label=commits&style=for-the-badge)
-![Last Commit](https://img.shields.io/github/last-commit/Modrinth/code?color=c78aff&label=last%20commit&style=for-the-badge)
+Yuno Launcher is a Cá Con community fork of [Modrinth App](https://github.com/modrinth/code), based on commit `3a243aaa4a4508fca1514219b0d1ce40bb6dfd16`. It is not an official Modrinth, Mojang, or Microsoft release.
 
-## Modrinth Monorepo
+The current local release is 0.24.2-cacon.12 (Yuno 12). This repository preparation does not mean that a public release has been published or that SignPath has accepted the project.
 
-Welcome to the Modrinth Monorepo, the primary codebase for the Modrinth website, app, API and documentation. It contains ![Lines of code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge%3Fformat%3Dhuman&logoColor=white&color=black&label=) lines of code and has ![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=black&label=) contributors!
+## Features
 
-If you're not a developer and you've stumbled upon this repository, you can access the web interface on the [Modrinth website](https://modrinth.com) and download the latest release of the app [here](https://modrinth.com/app).
+- Minecraft instance and content management with Cá Con branding.
+- Local offline profiles and separate Cá Con community accounts/friends.
+- A low-end graphics preset for Fabric 1.21.4.
+- Launcher-managed Fabric 1.21.4 support for local skins, optional shared skins, and TAB badges.
 
-## Development
+Cá Con community authentication does not replace Microsoft authentication or establish ownership of a Minecraft license. Peer cosmetics require compatible clients and the community service.
 
-This repository contains several projects. For detailed development information, please refer to their respective guides:
+## Source and licenses
 
-| Project       | Directory              | Guide                                                     |
-| ------------- | ---------------------- | --------------------------------------------------------- |
-| Website       | `apps/frontend`        | [Guide](https://docs.modrinth.com/contributing/knossos/)  |
-| App           | `apps/app`             | [Guide](https://docs.modrinth.com/contributing/theseus/)  |
-| API           | `apps/labrinth`        | [Guide](https://docs.modrinth.com/contributing/labrinth/) |
-| Documentation | `apps/docs`            | [Guide](https://docs.modrinth.com/contributing/docs/)     |
+The launcher and its changes retain GPL-3.0-only licensing. See [the app license](apps/app/LICENSE), [copying guidelines](COPYING.md), and each package's own license. Third-party mods, artwork, and upstream trademarks do not become GPL-licensed merely because they are included in this working tree.
 
-Shared libraries live in `packages/`.
+The existing bundled mod collection is undergoing a source/license review and is not an approved SignPath signing candidate. Do not redistribute it as an all-OSI package.
 
-## Contributing
+## Build and signing status
 
-We welcome contributions! Before submitting any contributions, please read our [contributing guidelines](https://docs.modrinth.com/contributing/getting-started/).
+The current Windows scripts document the local development build, but a clean, GitHub-hosted build of all Yuno-authored components is still required before requesting SignPath signing. Existing Yuno 12 artifacts are unsigned.
 
-If you plan to fork this repository for your own purposes, please review our [copying guidelines](COPYING.md).
+See [SignPath preparation and remaining blockers](docs/signing/README.md), [Code signing policy](docs/signing/CODE_SIGNING.md), and [Privacy and network inventory](docs/signing/PRIVACY.md).
 
-## Sponsors
+No signing certificate has been granted. No endorsement by SignPath is claimed.
 
-[![CI powered by Namespace](https://namespace.so/oss/badge.svg)](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth)
+## Maintainer and community
 
-Thanks to [Namespace](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth) for sponsoring Modrinth's CI.
+Maintainer: [Khoidinh123](https://github.com/Khoidinh123)
 
-## Security
+Community: [Cá Con Discord](https://discord.gg/cacontaydu)
 
-If you discover a security vulnerability within our codebase, please follow our [responsible disclosure guidelines](https://modrinth.com/legal/security).
-
-## Support
-
-If you need help with the Modrinth web interface or app, please visit our [support page](https://support.modrinth.com). For general inquiries, you can also join our [Discord server](https://discord.modrinth.com).
-
-## License
-
-All packages in this repository are licensed under their respective licenses. See the [copying guidelines](COPYING.md) for details, including restrictions on Modrinth branding.
+Upstream development context is preserved in [UPSTREAM-README.md](docs/signing/UPSTREAM-README.md). Upstream and package copyright notices remain in their original files.
