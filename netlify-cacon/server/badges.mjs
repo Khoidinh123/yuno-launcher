@@ -14,11 +14,19 @@ export function validateSkin(skin,hash){
  return {hash:hash(png),model:skin.model,png:skin.png};
 }
 export async function handleBadges(request,store,h){
- const {currentUser,readBody,json,HttpError,hash,consumeLimit}=h;
+ const {currentUser,readBody,json,HttpError,hash,consumeLimit,getIP}=h;
  const action=new URL(request.url).pathname.split('/').filter(Boolean).at(-1);
- if(!['badge-start','badge-sync','badge-leave','badge-skin'].includes(action))return null;
+ if(!['badge-guest-start','badge-start','badge-sync','badge-leave','badge-skin'].includes(action))return null;
  if(request.method!=='POST')throw new HttpError(405,'POST required');
  const body=await readBody(request);
+ if(action==='badge-guest-start'){
+  if(!/^[A-Za-z0-9_]{1,16}$/.test(body.minecraftName||''))throw new HttpError(400,'Invalid Minecraft name');
+  if(body.skin!=null)throw new HttpError(400,'Guest badges cannot upload skins');
+  await consumeLimit(store,'limits/badge-guest/'+hash(getIP(request)),30,900);
+  const badgeToken=randomBytes(32).toString('base64url'),expiresAt=Date.now()+12*3600000;
+  await store.setJSON('badge-tokens/'+hash(badgeToken),{guest:true,name:body.minecraftName.toLowerCase(),expires:expiresAt,skin:null},{onlyIfNew:true});
+  return json({badgeToken,expiresAt});
+ }
  if(action==='badge-start'){
   const account=await currentUser(request,store);
   if(!account||!request.headers.has('authorization'))throw new HttpError(401,'Đăng nhập Yuno Launcher để bật huy hiệu TAB.');
@@ -38,6 +46,7 @@ export async function handleBadges(request,store,h){
  if(!/^[a-f0-9]{64}$/.test(server||''))throw new HttpError(400,'Invalid server fingerprint');
  const mine='badge-presence/'+server+'/'+grant.name;
  if(action==='badge-skin'){
+  if(grant.guest)throw new HttpError(403,'Guest badges cannot fetch skins');
   if(!/^[A-Za-z0-9_]{1,16}$/.test(body.name||'')||!/^[a-f0-9]{64}$/.test(body.hash||''))throw new HttpError(400,'Invalid skin request');
   await consumeLimit(store,'limits/badge-skin/'+hash(token),120,60);
   const caller=await store.get(mine,{type:'json'});
@@ -60,6 +69,6 @@ export async function handleBadges(request,store,h){
  await store.setJSON(mine,{name:grant.name,owner:hash(token),expires,skin:grant.skin??null});
  const active=[];const skins=Object.create(null);
  const names=[...new Set(body.names.map(x=>x.toLowerCase()))];
- for(let i=0;i<names.length;i+=32){const result=await Promise.all(names.slice(i,i+32).map(async name=>{const value=await store.get('badge-presence/'+server+'/'+name,{type:'json'});if(value?.expires>Date.now()){if(value.skin)skins[name]=value.skin;return name}return null}));active.push(...result.filter(Boolean))}
+ for(let i=0;i<names.length;i+=32){const result=await Promise.all(names.slice(i,i+32).map(async name=>{const value=await store.get('badge-presence/'+server+'/'+name,{type:'json'});if(value?.expires>Date.now()){if(value.skin&&!grant.guest)skins[name]=value.skin;return name}return null}));active.push(...result.filter(Boolean))}
  return json({active,skins,ttlSeconds:45});
 }

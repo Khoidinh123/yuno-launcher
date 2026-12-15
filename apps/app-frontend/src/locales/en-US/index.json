@@ -4913,6 +4913,18 @@
   "yuno.skins.offline-preview": {
     "message": "Offline skins work in Fabric 1.21.4. Restart Minecraft after applying. Sign in to your Cá Con account to share your skin with other Yuno players on the same server."
   },
+  "cacon.account.badgeTitle": {
+    "message": "Yuno TAB logo — no account required"
+  },
+  "cacon.account.badgeHelp": {
+    "message": "Enabled by default. A temporary launcher session sends your Minecraft name, a server fingerprint and visible TAB names to the Cá Con service so Yuno clients using the same server address can see each other. No skin is uploaded in guest mode. Fabric 1.21.4 only. Restart Minecraft after changes. This is a cosmetic client badge, not verified account ownership."
+  },
+  "cacon.account.badgeEnable": {
+    "message": "Enable TAB logo"
+  },
+  "cacon.account.badgeDisable": {
+    "message": "Disable TAB logo"
+  },
   "cacon.account.sharingTitle": {
     "message": "Shared TAB logo and skins"
   },

@@ -68,7 +68,7 @@ export function createAuthHandler(store, {getIP=()=> 'local-test'}={}) {
   try {
    const action=new URL(request.url).pathname.split('/').filter(Boolean).at(-1);
    if(action==='me' && request.method==='GET') { const result=await currentUser(request,store); return result ? json({user:publicUser(result.user)}) : json({user:null},401); }
-   const badge=await handleBadges(request,store,{currentUser,readBody,json,HttpError,hash,consumeLimit});
+   const badge=await handleBadges(request,store,{currentUser,readBody,json,HttpError,hash,consumeLimit,getIP});
    if(badge)return badge;
    const community=await handleCommunity(request,store,{currentUser,readBody,publicUser,consumeLimit,json,HttpError,hash});
    if(community) return community;

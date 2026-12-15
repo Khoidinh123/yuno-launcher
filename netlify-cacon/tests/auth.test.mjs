@@ -170,3 +170,18 @@ test('skin upload rejects malformed and oversized PNG before publishing presence
  const {handle}=setup();const person=await browserUser(handle,'SkinInvalid');const flow=await deviceFlow(handle,person.cookie);const desktop=(await(await handle(request('device-poll',{deviceId:flow.deviceId,verifier:flow.verifier}))).json()).accessToken;
  for(const skin of [{png:'notpng',model:'slim'},{png:sampleSkin(),model:'unsafe'},{png:'A'.repeat(32772),model:'classic'}])assert.equal((await handle(request('badge-start',{minecraftName:'Fishcon',skin},{Authorization:'Bearer '+desktop}))).status,400);
 });
+
+test('guest launcher TAB sessions see each other without accounts and cannot access skins or account APIs',async()=>{
+ const {store,handle}=setup(),server='f'.repeat(64),names=['GuestOne','GuestTwo'];
+ async function start(name){const r=await handle(request('badge-guest-start',{minecraftName:name}));assert.equal(r.status,200);return {'X-Yuno-Badge':(await r.json()).badgeToken};}
+ const a=await start(names[0]),b=await start(names[1]);await handle(request('badge-sync',{server,names},a));
+ const synced=await(await handle(request('badge-sync',{server,names},b))).json();assert.deepEqual(synced.active.sort(),['guestone','guesttwo']);assert.deepEqual(synced.skins,{});
+ assert.equal((await handle(request('friends',undefined,{Authorization:'Bearer '+a['X-Yuno-Badge']}))).status,401);
+ assert.equal((await handle(request('badge-skin',{server,name:'GuestOne',hash:'a'.repeat(64)},a))).status,403);
+ assert.equal((await handle(request('badge-guest-start',{minecraftName:'GuestOne',skin:{png:'x'}}))).status,400);
+ assert.equal((await handle(request('badge-guest-start',{minecraftName:'../bad'}))).status,400);
+ await handle(request('badge-leave',{server},a));assert.deepEqual((await(await handle(request('badge-sync',{server,names},b))).json()).active,['guesttwo']);
+ for(const [key,value] of store.records)if(key.startsWith('badge-tokens/'))value.data.expires=0;
+ assert.equal((await handle(request('badge-sync',{server,names},b))).status,401);
+});
+test('guest TAB ticket creation is rate limited independently from account APIs',async()=>{const {handle}=setup();for(let i=0;i<30;i++)assert.equal((await handle(request('badge-guest-start',{minecraftName:'Guest'}))).status,200);assert.equal((await handle(request('badge-guest-start',{minecraftName:'Guest'}))).status,429);});

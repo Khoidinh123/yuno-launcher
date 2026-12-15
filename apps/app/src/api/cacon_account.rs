@@ -363,22 +363,39 @@ async fn cacon_request<R: Runtime>(
 ) -> crate::api::Result<Value> {
     if action == "sharing-preference" {
         let path = app.path().app_data_dir()?.join("yuno-sharing-consent.json");
-        if let Some(enabled) = body
-            .as_ref()
-            .and_then(|v| v.get("enabled"))
-            .and_then(Value::as_bool)
-        {
+        let mut preferences = match tokio::fs::read(&path).await {
+            Ok(bytes) => {
+                serde_json::from_slice::<Value>(&bytes).unwrap_or(json!({}))
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                json!({})
+            }
+            Err(error) => return Err(error.into()),
+        };
+        if !preferences.is_object() {
+            preferences = json!({});
+        }
+        let mut changed = false;
+        for key in ["enabled", "badgeEnabled"] {
+            if let Some(value) = body
+                .as_ref()
+                .and_then(|v| v.get(key))
+                .and_then(Value::as_bool)
+            {
+                preferences[key] = json!(value);
+                changed = true;
+            }
+        }
+        if changed {
             tokio::fs::create_dir_all(
                 path.parent().context("Missing settings directory")?,
             )
             .await?;
-            tokio::fs::write(
-                &path,
-                serde_json::to_vec(&json!({"enabled": enabled}))?,
-            )
-            .await?;
+            tokio::fs::write(&path, serde_json::to_vec(&preferences)?).await?;
         }
-        return Ok(json!({"enabled": sharing_enabled(&app).await?}));
+        return Ok(
+            json!({"enabled":preferences["enabled"].as_bool().unwrap_or(false),"badgeEnabled":preferences["badgeEnabled"].as_bool().unwrap_or(true)}),
+        );
     }
     if ![
         "friends",
@@ -457,6 +474,20 @@ async fn sharing_enabled<R: Runtime>(
     match tokio::fs::read(path).await {
         Ok(bytes) => Ok(sharing_consent(&bytes)),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(error) => Err(error.into()),
+    }
+}
+
+async fn badges_enabled<R: Runtime>(
+    app: &AppHandle<R>,
+) -> anyhow::Result<bool> {
+    let path = app.path().app_data_dir()?.join("yuno-sharing-consent.json");
+    match tokio::fs::read(path).await {
+        Ok(bytes) => Ok(serde_json::from_slice::<Value>(&bytes)
+            .ok()
+            .and_then(|v| v.get("badgeEnabled").and_then(Value::as_bool))
+            .unwrap_or(true)),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(true),
         Err(error) => Err(error.into()),
     }
 }
@@ -546,19 +577,23 @@ pub async fn prepare_tab_badge<R: Runtime>(
         serde_json::to_vec(&json!({"minecraftName":name,"skin":skin}))?,
     )
     .await?;
-    if !sharing_enabled(app).await? {
+    if !badges_enabled(app).await? {
         return Ok(Some(internal));
     }
-    let Some(account) = load(app).await? else {
-        return Ok(Some(internal));
+    let account = if sharing_enabled(app).await? {
+        load(app).await?
+    } else {
+        None
     };
+    let skin = if account.is_some() { skin } else { None };
+    let account_token = account.map(|account| account.token);
     let launch_id = format!("{}-{}", now(), name);
     tokio::fs::write(root.join(".yuno/launch-id"), &launch_id).await?;
     let mut ticket = tokio::spawn(mint_badge_ticket(
         proof,
         name,
         skin,
-        account.token,
+        account_token,
         launch_id,
     ));
     match tokio::time::timeout(Duration::from_secs(3), &mut ticket).await {
@@ -578,14 +613,18 @@ async fn mint_badge_ticket(
     proof: PathBuf,
     name: String,
     skin: Option<Value>,
-    account_token: String,
+    account_token: Option<String>,
     launch_id: String,
 ) -> anyhow::Result<()> {
     let (status, response) = api(
         Method::POST,
-        "badge-start",
+        if account_token.is_some() {
+            "badge-start"
+        } else {
+            "badge-guest-start"
+        },
         Some(json!({"minecraftName":name,"skin":skin})),
-        Some(&account_token),
+        account_token.as_deref(),
     )
     .await?;
     let response = successful(status, response)?;

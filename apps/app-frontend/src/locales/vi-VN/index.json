@@ -4246,5 +4246,17 @@
   },
   "cacon.account.sharingDisable": {
     "message": "Tắt đồng bộ"
+  },
+  "cacon.account.badgeTitle": {
+    "message": "Logo Yuno trên TAB — không cần tài khoản"
+  },
+  "cacon.account.badgeHelp": {
+    "message": "Mặc định bật. Phiên launcher tạm gửi tên Minecraft, dấu nhận diện máy chủ và tên người chơi trên TAB tới dịch vụ Cá Con để người dùng Yuno cùng địa chỉ máy chủ thấy nhau. Chế độ khách không tải lên skin. Chỉ Fabric 1.21.4. Khởi động lại Minecraft sau khi thay đổi. Logo chỉ nhận diện client, không xác minh chủ tài khoản."
+  },
+  "cacon.account.badgeEnable": {
+    "message": "Bật logo TAB"
+  },
+  "cacon.account.badgeDisable": {
+    "message": "Tắt logo TAB"
   }
 }
