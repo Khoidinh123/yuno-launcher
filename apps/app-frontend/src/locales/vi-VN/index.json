@@ -4105,39 +4105,105 @@
   "cacon.pack.result": "Đã cài: {installed, number} · Giữ mod đã có: {skipped, number} · Lỗi: {failed, number}",
   "cacon.pack.note": "Gói có mod quay phim và shader. FPS tùy cấu hình máy và thiết lập trong game.",
   "cacon.credits.proposer": "Người đề xuất lên ý tưởng",
-  "cacon.account.account": "Tài khoản Cá Con",
-  "cacon.account.login": "Đăng nhập bằng web Cá Con",
-  "cacon.account.profile": "Xem hồ sơ",
-  "cacon.account.friends": "Bạn bè Cá Con",
-  "cacon.account.add": "Thêm bạn",
-  "cacon.account.switch": "Chuyển tài khoản",
-  "cacon.account.logout": "Đăng xuất",
-  "cacon.account.loginTitle": "Đăng nhập Yuno Launcher",
-  "cacon.account.loginHelp": "Đăng nhập trên web Cá Con, đối chiếu mã này rồi cho phép launcher.",
-  "cacon.account.openWeb": "Mở lại website",
-  "cacon.account.waiting": "Đang chờ xác nhận trên website…",
-  "cacon.account.cancel": "Hủy",
-  "cacon.account.retry": "Thử lại",
-  "cacon.account.expired": "Yêu cầu đăng nhập đã hết hạn hoặc bị từ chối. Hãy thử lại.",
-  "cacon.account.member": "Thành viên cộng đồng Cá Con.",
-  "cacon.account.joined": "Tham gia",
-  "cacon.account.webProfile": "Mở hồ sơ trên web",
-  "cacon.account.friendHint": "Nhập tên tài khoản Cá Con của bạn bè.",
-  "cacon.account.send": "Gửi lời mời kết bạn",
-  "cacon.account.incoming": "Lời mời đến",
-  "cacon.account.outgoing": "Lời mời đã gửi",
-  "cacon.account.accept": "Chấp nhận",
-  "cacon.account.reject": "Từ chối",
-  "cacon.account.remove": "Xóa bạn",
-  "cacon.account.confirmRemove": "Xác nhận xóa",
-  "cacon.account.online": "Trực tuyến",
-  "cacon.account.offline": "Ngoại tuyến",
-  "cacon.account.empty": "Chưa có bạn bè.",
-  "cacon.account.signInFriends": "Đăng nhập Cá Con để thêm bạn và nhận lời mời.",
-  "cacon.account.refresh": "Làm mới",
-  "cacon.account.loading": "Đang tải…",
-  "cacon.account.sent": "Đã gửi lời mời kết bạn.",
-  "cacon.account.noAccount": "Đăng nhập để xem hồ sơ Cá Con của bạn.",
+  "cacon.account.account": {
+    "message": "Tài khoản Cá Con"
+  },
+  "cacon.account.login": {
+    "message": "Đăng nhập bằng web Cá Con"
+  },
+  "cacon.account.profile": {
+    "message": "Xem hồ sơ"
+  },
+  "cacon.account.friends": {
+    "message": "Bạn bè Cá Con"
+  },
+  "cacon.account.add": {
+    "message": "Thêm bạn"
+  },
+  "cacon.account.switch": {
+    "message": "Chuyển tài khoản"
+  },
+  "cacon.account.logout": {
+    "message": "Đăng xuất"
+  },
+  "cacon.account.loginTitle": {
+    "message": "Đăng nhập Yuno Launcher"
+  },
+  "cacon.account.loginHelp": {
+    "message": "Đăng nhập trên web Cá Con, đối chiếu mã này rồi cho phép launcher."
+  },
+  "cacon.account.openWeb": {
+    "message": "Mở lại website"
+  },
+  "cacon.account.waiting": {
+    "message": "Đang chờ xác nhận trên website…"
+  },
+  "cacon.account.cancel": {
+    "message": "Hủy"
+  },
+  "cacon.account.retry": {
+    "message": "Thử lại"
+  },
+  "cacon.account.expired": {
+    "message": "Yêu cầu đăng nhập đã hết hạn hoặc bị từ chối. Hãy thử lại."
+  },
+  "cacon.account.member": {
+    "message": "Thành viên cộng đồng Cá Con."
+  },
+  "cacon.account.joined": {
+    "message": "Tham gia"
+  },
+  "cacon.account.webProfile": {
+    "message": "Mở hồ sơ trên web"
+  },
+  "cacon.account.friendHint": {
+    "message": "Nhập tên tài khoản Cá Con của bạn bè."
+  },
+  "cacon.account.send": {
+    "message": "Gửi lời mời kết bạn"
+  },
+  "cacon.account.incoming": {
+    "message": "Lời mời đến"
+  },
+  "cacon.account.outgoing": {
+    "message": "Lời mời đã gửi"
+  },
+  "cacon.account.accept": {
+    "message": "Chấp nhận"
+  },
+  "cacon.account.reject": {
+    "message": "Từ chối"
+  },
+  "cacon.account.remove": {
+    "message": "Xóa bạn"
+  },
+  "cacon.account.confirmRemove": {
+    "message": "Xác nhận xóa"
+  },
+  "cacon.account.online": {
+    "message": "Trực tuyến"
+  },
+  "cacon.account.offline": {
+    "message": "Ngoại tuyến"
+  },
+  "cacon.account.empty": {
+    "message": "Chưa có bạn bè."
+  },
+  "cacon.account.signInFriends": {
+    "message": "Đăng nhập Cá Con để thêm bạn và nhận lời mời."
+  },
+  "cacon.account.refresh": {
+    "message": "Làm mới"
+  },
+  "cacon.account.loading": {
+    "message": "Đang tải…"
+  },
+  "cacon.account.sent": {
+    "message": "Đã gửi lời mời kết bạn."
+  },
+  "cacon.account.noAccount": {
+    "message": "Đăng nhập để xem hồ sơ Cá Con của bạn."
+  },
   "cacon.onboarding.login": "Đăng nhập Cá Con",
   "yuno.content.drop-hint": {
     "message": "Kéo thả mod (.jar), gói tài nguyên hoặc shader (.zip) vào đây"
@@ -4168,5 +4234,17 @@
   },
   "yuno.skins.offline-preview": {
     "message": "Skin offline hoạt động trên Fabric 1.21.4. Khởi động lại game sau khi áp dụng. Đăng nhập tài khoản Cá Con để người dùng Yuno cùng máy chủ thấy skin của nhau."
+  },
+  "cacon.account.sharingTitle": {
+    "message": "Đồng bộ logo TAB và skin"
+  },
+  "cacon.account.sharingHelp": {
+    "message": "Khi bật, tên Minecraft, skin đã chọn, dấu nhận diện máy chủ và tên người chơi trong TAB được gửi tới dịch vụ Cá Con. Người dùng Yuno cùng đăng nhập và vào cùng địa chỉ máy chủ có thể thấy logo và skin của nhau. Chỉ Fabric 1.21.4. Thay đổi có hiệu lực sau khi khởi động lại Minecraft."
+  },
+  "cacon.account.sharingEnable": {
+    "message": "Bật đồng bộ"
+  },
+  "cacon.account.sharingDisable": {
+    "message": "Tắt đồng bộ"
   }
 }

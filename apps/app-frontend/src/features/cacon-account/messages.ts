@@ -1,5 +1,10 @@
 import { defineMessages } from '@modrinth/ui'
 export const messages = defineMessages({
+  "sharingTitle": {"id":"cacon.account.sharingTitle","defaultMessage":"Shared TAB logo and skins"},
+  "sharingHelp": {"id":"cacon.account.sharingHelp","defaultMessage":"Opt in to send your Minecraft name, selected skin, server fingerprint and visible TAB names to the Cá Con service. Other signed-in Yuno users on the same server address can see your logo and skin. Fabric 1.21.4 only. Changes apply after restarting Minecraft."},
+  "sharingEnable": {"id":"cacon.account.sharingEnable","defaultMessage":"Enable sharing"},
+  "sharingDisable": {"id":"cacon.account.sharingDisable","defaultMessage":"Disable sharing"},
+
   "account": {
     "id": "cacon.account.account",
     "defaultMessage": "Cá Con account"

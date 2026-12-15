@@ -361,6 +361,25 @@ async fn cacon_request<R: Runtime>(
     action: String,
     body: Option<Value>,
 ) -> crate::api::Result<Value> {
+    if action == "sharing-preference" {
+        let path = app.path().app_data_dir()?.join("yuno-sharing-consent.json");
+        if let Some(enabled) = body
+            .as_ref()
+            .and_then(|v| v.get("enabled"))
+            .and_then(Value::as_bool)
+        {
+            tokio::fs::create_dir_all(
+                path.parent().context("Missing settings directory")?,
+            )
+            .await?;
+            tokio::fs::write(
+                &path,
+                serde_json::to_vec(&json!({"enabled": enabled}))?,
+            )
+            .await?;
+        }
+        return Ok(json!({"enabled": sharing_enabled(&app).await?}));
+    }
     if ![
         "friends",
         "friend-send",
@@ -391,6 +410,18 @@ async fn cacon_request<R: Runtime>(
 mod tests {
     use super::*;
     #[test]
+    fn sharing_requires_explicit_boolean_consent() {
+        assert!(sharing_consent(br#"{"enabled":true}"#));
+        for bytes in [
+            br#"{"enabled":false}"#.as_slice(),
+            br#"{}"#,
+            br#"{"enabled":"true"}"#,
+            b"invalid",
+        ] {
+            assert!(!sharing_consent(bytes));
+        }
+    }
+    #[test]
     fn pkce_challenge_is_standard_sha256() {
         assert_eq!(
             challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"),
@@ -409,6 +440,24 @@ mod tests {
         let n = bad.len() - 1;
         bad[n] ^= 1;
         assert!(protect(&bad, true).is_err());
+    }
+}
+
+fn sharing_consent(bytes: &[u8]) -> bool {
+    serde_json::from_slice::<Value>(bytes)
+        .ok()
+        .and_then(|v| v.get("enabled").and_then(Value::as_bool))
+        .unwrap_or(false)
+}
+
+async fn sharing_enabled<R: Runtime>(
+    app: &AppHandle<R>,
+) -> anyhow::Result<bool> {
+    let path = app.path().app_data_dir()?.join("yuno-sharing-consent.json");
+    match tokio::fs::read(path).await {
+        Ok(bytes) => Ok(sharing_consent(&bytes)),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(error) => Err(error.into()),
     }
 }
 
@@ -497,7 +546,7 @@ pub async fn prepare_tab_badge<R: Runtime>(
         serde_json::to_vec(&json!({"minecraftName":name,"skin":skin}))?,
     )
     .await?;
-    if option_env!("YUNO_PRIVACY_REVIEW") == Some("1") {
+    if !sharing_enabled(app).await? {
         return Ok(Some(internal));
     }
     let Some(account) = load(app).await? else {

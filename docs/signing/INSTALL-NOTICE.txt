@@ -2,7 +2,7 @@ Yuno Launcher review build: privacy and licensing
 
 This unsigned build is for public source and signing-eligibility review. It is not endorsed by SignPath. It uses a separate application data directory and does not replace normal Yuno data.
 
-This build excludes the bundled third-party mod collection and credits screenshots. Automatic upstream analytics, automatic Sentry error uploads, Discord Rich Presence, and shared TAB/skin publishing are disabled at build time. Local skins remain supported on Fabric 1.21.4.
+This build excludes the bundled third-party mod collection and credits screenshots. Automatic upstream analytics, automatic Sentry error uploads, Discord Rich Presence, are disabled at build time. Shared TAB/skin publishing is off by default and only runs after explicit opt-in in the Cá Con account page. Local skins remain supported on Fabric 1.21.4.
 
 Choosing to browse/install game content contacts Modrinth, Mojang/Microsoft and loader/content distribution services. Optional Microsoft login contacts Microsoft. Optional Ca Con login/friends contacts https://cacontaydu-accounts.netlify.app (Netlify Functions/Blobs). Do not sign in to Ca Con if you do not want that service to process your community account. Passwords are transmitted over HTTPS and stored by the server as salted scrypt records. User accounts and shared skin blobs have no promised automatic deletion period. See the public privacy policy and community support for details.
 

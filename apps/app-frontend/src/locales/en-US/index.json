@@ -4912,5 +4912,110 @@
   },
   "yuno.skins.offline-preview": {
     "message": "Offline skins work in Fabric 1.21.4. Restart Minecraft after applying. Sign in to your Cá Con account to share your skin with other Yuno players on the same server."
+  },
+  "cacon.account.sharingTitle": {
+    "message": "Shared TAB logo and skins"
+  },
+  "cacon.account.sharingHelp": {
+    "message": "Opt in to send your Minecraft name, selected skin, server fingerprint and visible TAB names to the Cá Con service. Other signed-in Yuno users on the same server address can see your logo and skin. Fabric 1.21.4 only. Changes apply after restarting Minecraft."
+  },
+  "cacon.account.sharingEnable": {
+    "message": "Enable sharing"
+  },
+  "cacon.account.sharingDisable": {
+    "message": "Disable sharing"
+  },
+  "cacon.account.account": {
+    "message": "Cá Con account"
+  },
+  "cacon.account.login": {
+    "message": "Sign in with Cá Con website"
+  },
+  "cacon.account.profile": {
+    "message": "View profile"
+  },
+  "cacon.account.friends": {
+    "message": "Cá Con friends"
+  },
+  "cacon.account.switch": {
+    "message": "Switch account"
+  },
+  "cacon.account.logout": {
+    "message": "Sign out"
+  },
+  "cacon.account.loginTitle": {
+    "message": "Sign in to Yuno Launcher"
+  },
+  "cacon.account.loginHelp": {
+    "message": "Sign in on the Cá Con website, compare this code, then approve the launcher."
+  },
+  "cacon.account.openWeb": {
+    "message": "Open website again"
+  },
+  "cacon.account.waiting": {
+    "message": "Waiting for approval on the website…"
+  },
+  "cacon.account.cancel": {
+    "message": "Cancel"
+  },
+  "cacon.account.retry": {
+    "message": "Try again"
+  },
+  "cacon.account.expired": {
+    "message": "The login request expired or was denied. Please try again."
+  },
+  "cacon.account.member": {
+    "message": "A member of the Cá Con community."
+  },
+  "cacon.account.joined": {
+    "message": "Joined"
+  },
+  "cacon.account.webProfile": {
+    "message": "Open web profile"
+  },
+  "cacon.account.friendHint": {
+    "message": "Enter your friend’s Cá Con account name."
+  },
+  "cacon.account.send": {
+    "message": "Send friend request"
+  },
+  "cacon.account.incoming": {
+    "message": "Incoming requests"
+  },
+  "cacon.account.outgoing": {
+    "message": "Sent requests"
+  },
+  "cacon.account.accept": {
+    "message": "Accept"
+  },
+  "cacon.account.reject": {
+    "message": "Decline"
+  },
+  "cacon.account.remove": {
+    "message": "Remove friend"
+  },
+  "cacon.account.confirmRemove": {
+    "message": "Confirm removal"
+  },
+  "cacon.account.online": {
+    "message": "Online"
+  },
+  "cacon.account.empty": {
+    "message": "Your friend list is empty."
+  },
+  "cacon.account.signInFriends": {
+    "message": "Sign in to Cá Con to add friends."
+  },
+  "cacon.account.refresh": {
+    "message": "Refresh"
+  },
+  "cacon.account.loading": {
+    "message": "Loading…"
+  },
+  "cacon.account.sent": {
+    "message": "Friend request sent."
+  },
+  "cacon.account.noAccount": {
+    "message": "Sign in to view your Cá Con profile."
   }
 }

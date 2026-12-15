@@ -22,7 +22,7 @@ When a user signs into Cá Con and starts a compatible Fabric 1.21.4 instance, t
 
 Peer skin access is checked against active sessions on the same server scope. Presence expires without refresh. The cosmetic Minecraft name is not verified ownership of a paid Minecraft account and is not an authorization mechanism for a server. Local offline skins can work without the community service; visibility to other users requires that service.
 
-Users can choose not to sign into Cá Con, sign out, or avoid the compatible internal client component by using an instance without that support. A per-feature shared-presence/skin opt-out for users who remain signed in has not yet been verified and must not be advertised as available.
+Users can choose not to sign into Cá Con, sign out, or avoid the compatible internal client component by using an instance without that support. Shared TAB/skin publishing now requires the explicit sharing control in the Cá Con account page. It is off by default. Changing it applies to the next Minecraft launch; restart existing games to end their previously issued scoped ticket.
 
 ## Upstream and external services
 
@@ -40,6 +40,6 @@ Before production signing, verify the final installer on a clean Windows machine
 
 ## Unsigned review build
 
-The build flags `YUNO_PRIVACY_REVIEW=1` and `VITE_YUNO_PRIVACY_REVIEW=1` disable automatic upstream analytics, Sentry initialization, Discord Rich Presence connection attempts and shared TAB/skin ticket creation. The new identifier uses separate local data and does not load the normal launcher community session. Local offline skins still work; shared cosmetics do not publish in this build. The bundled third-party mod collection and credits screenshots are excluded.
+The build flags `YUNO_PRIVACY_REVIEW=1` and `VITE_YUNO_PRIVACY_REVIEW=1` disable automatic upstream analytics, Sentry initialization, Discord Rich Presence connection attempts by default; shared TAB/skin ticket creation requires explicit user opt-in. The new identifier uses separate local data and does not load the normal launcher community session. Local offline skins still work; shared cosmetics publish only after explicit opt-in and Cá Con sign-in. The bundled third-party mod collection and credits screenshots are excluded.
 
 The installer displays the privacy and license notice before installation. Community login/friends remain optional user-requested features: do not sign into that service, or sign out, to avoid community account processing. Content browsing/downloads and optional Microsoft sign-in still contact the services listed above. The normal Yuno 12 release predates these review-only restrictions and is not being described as having them.
