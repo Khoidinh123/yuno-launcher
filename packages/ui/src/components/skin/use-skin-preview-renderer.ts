@@ -1,8 +1,10 @@
 import * as THREE from 'three'
-import { type ComputedRef, onMounted, onUnmounted, type Ref } from 'vue'
+import { type ComputedRef, onMounted, onUnmounted, type Ref, watch } from 'vue'
 
 import type { SkinPreviewTuple } from '#ui/composables/skin-rendering'
 
+import { createPreviewLoop } from './preview-frame-loop.mjs'
+import { injectSkinRenderBudget } from './skin-render-budget'
 import { createRadialSpotlightShader } from './skin-preview-shader'
 
 const MIN_PIXEL_RATIO = 1
@@ -41,6 +43,7 @@ export function useSkinPreviewRenderer({
 	spotlightScale: MaybeReadonlyRef<SkinPreviewTuple>
 	onBeforeRender: () => void
 }) {
+	const budget = injectSkinRenderBudget(null)
 	const root = new THREE.Scene()
 	const camera = new THREE.PerspectiveCamera()
 	const modelGroup = new THREE.Group()
@@ -62,11 +65,18 @@ export function useSkinPreviewRenderer({
 	let mountedModel: THREE.Object3D | null = null
 	let canvasSize = { width: 0, height: 0 }
 	let frameWindow: Window | null = null
-	let frameHandle: number | null = null
+	let loop: ReturnType<typeof createPreviewLoop> | null = null
+	let observer: IntersectionObserver | undefined
+	let visible = false
+	let ownerDocument: Document | null = null
+	function syncActivity() {
+		loop?.setActive(visible && !ownerDocument?.hidden && (budget?.active.value ?? true))
+	}
+	watch(() => budget?.active.value, syncActivity)
 
 	function syncDrawingBuffer(activeRenderer: THREE.WebGLRenderer, canvas: HTMLCanvasElement) {
 		const pixelRatio = THREE.MathUtils.clamp(
-			getOwnerWindow(canvas).devicePixelRatio,
+			budget?.pixelRatio ?? getOwnerWindow(canvas).devicePixelRatio,
 			MIN_PIXEL_RATIO,
 			MAX_PIXEL_RATIO,
 		)
@@ -112,38 +122,50 @@ export function useSkinPreviewRenderer({
 		renderer.render(root, camera)
 	}
 
-	function requestFrame() {
-		const canvas = canvasElement.value
-		if (!canvas) return
-
-		frameWindow = getOwnerWindow(canvas)
-		frameHandle = frameWindow.requestAnimationFrame(() => {
-			onBeforeRender()
-			renderFrame()
-			requestFrame()
-		})
-	}
-
 	onMounted(() => {
 		const canvas = canvasElement.value
 		if (!canvas) return
 
-		renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+		renderer = new THREE.WebGLRenderer({
+			canvas,
+			alpha: true,
+			antialias: !budget,
+			powerPreference: budget ? 'low-power' : 'default',
+		})
+		ownerDocument = canvas.ownerDocument
+		frameWindow = getOwnerWindow(canvas)
+		loop = createPreviewLoop({
+			request: (callback: FrameRequestCallback) => frameWindow!.requestAnimationFrame(callback),
+			cancel: (id: number) => frameWindow!.cancelAnimationFrame(id),
+			render: () => {
+				onBeforeRender()
+				renderFrame()
+			},
+			maxFps: budget?.maxFps ?? 60,
+		})
+		ownerDocument.addEventListener('visibilitychange', syncActivity)
+		observer = new IntersectionObserver(([entry]) => {
+			visible = entry.isIntersecting
+			syncActivity()
+		})
+		observer.observe(canvas)
 		renderer.outputColorSpace = THREE.SRGBColorSpace
 		renderer.toneMapping = THREE.NoToneMapping
 		renderer.toneMappingExposure = 10
 
 		resizeObserver = new ResizeObserver(([entry]) => {
 			canvasSize = { width: entry.contentRect.width, height: entry.contentRect.height }
-			renderFrame()
+			if (visible && !ownerDocument?.hidden && (budget?.active.value ?? true)) renderFrame()
 		})
 		resizeObserver.observe(canvas)
 
-		requestFrame()
+		syncActivity()
 	})
 
 	onUnmounted(() => {
-		if (frameHandle !== null) frameWindow?.cancelAnimationFrame(frameHandle)
+		loop?.dispose()
+		observer?.disconnect()
+		ownerDocument?.removeEventListener('visibilitychange', syncActivity)
 		resizeObserver?.disconnect()
 
 		if (mountedModel) modelOffsetGroup.remove(mountedModel)

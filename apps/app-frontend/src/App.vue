@@ -71,6 +71,7 @@ import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
+import { useGpuBudget } from '@/app/runtime/use-gpu-budget'
 import { useAppZoom } from '@/app/runtime/use-app-zoom'
 import { useRouteLoading } from '@/app/runtime/use-route-loading'
 import { useSharedInstanceLockSync } from '@/app/runtime/use-shared-instance-lock-sync'
@@ -268,6 +269,7 @@ provideNotificationManager(notificationManager)
 provideCaconAccount()
 const { handleError, addNotification } = notificationManager
 useAppZoom(handleError)
+useGpuBudget()
 
 useAppEvent(
 	'warning',

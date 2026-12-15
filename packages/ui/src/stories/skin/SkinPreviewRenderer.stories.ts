@@ -2,6 +2,7 @@ import { CheckIcon, EyeIcon, RotateCounterClockwiseIcon } from '@modrinth/assets
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { onBeforeUnmount, ref } from 'vue'
 
+import { provideSkinRenderBudget } from '../../components/skin/skin-render-budget'
 import type { SkinEarsData, SkinEarsQuad } from '../../components/skin'
 import SkinPreviewRenderer from '../../components/skin/SkinPreviewRenderer.vue'
 
@@ -403,4 +404,16 @@ export const EarsFeatures: Story = {
 	args: {
 		earsLoader: sampleEarsLoader,
 	},
+}
+
+export const LowPowerDesktop: Story = {
+	render: (args) => ({
+		components: { SkinPreviewRenderer },
+		setup() {
+			const active = ref(true)
+			provideSkinRenderBudget({ active, maxFps: 30, pixelRatio: 1 })
+			return { args, active }
+		},
+		template: `<div><button @click="active = !active">Toggle preview rendering</button><div class="h-[32rem] w-[22rem]"><SkinPreviewRenderer v-bind="args" /></div></div>`,
+	}),
 }
