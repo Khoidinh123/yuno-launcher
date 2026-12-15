@@ -577,7 +577,15 @@ pub async fn prepare_tab_badge<R: Runtime>(
         serde_json::to_vec(&json!({"minecraftName":name,"skin":skin}))?,
     )
     .await?;
-    if !badges_enabled(app).await? {
+    let badge_enabled = badges_enabled(app).await?;
+    tokio::fs::write(
+        root.join(".yuno/badge-launch.json"),
+        serde_json::to_vec(
+            &json!({"minecraftName":name,"enabled":badge_enabled}),
+        )?,
+    )
+    .await?;
+    if !badge_enabled {
         return Ok(Some(internal));
     }
     let account = if sharing_enabled(app).await? {

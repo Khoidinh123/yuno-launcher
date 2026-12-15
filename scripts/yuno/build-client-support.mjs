@@ -41,6 +41,7 @@ run('javac',['-proc:none','--release','21','-encoding','UTF-8','-cp',cp,'-d',cla
 const output=path.join(root,'apps/app/resources/yuno-client-support-1.0.0.jar');await fs.mkdir(path.dirname(output),{recursive:true});
 run('jar',['--create','--file',output,'--date=2026-01-01T00:00:00Z','-C',classes,'online','-C',path.join(root,'mods/yuno-tab-badge/resources'),'.','-C',path.join(root,'mods/yuno-tab-badge'),'LICENSE']);
 const checks=path.join(work,'tests');await fs.mkdir(checks,{recursive:true});
-run('javac',['-proc:none','--release','21','-cp',output+path.delimiter+cp,'-d',checks,path.join(root,'mods/yuno-tab-badge/tests/MixinPackageRegression.java')]);
+run('javac',['-proc:none','--release','21','-cp',output+path.delimiter+cp,'-d',checks,path.join(root,'mods/yuno-tab-badge/tests/MixinPackageRegression.java'),path.join(root,'mods/yuno-tab-badge/tests/BadgeHandoffRegression.java')]);
 run('java',['-cp',checks+path.delimiter+output+path.delimiter+cp,'MixinPackageRegression',output]);
+run('java',['-cp',checks+path.delimiter+output+path.delimiter+cp,'BadgeHandoffRegression']);
 console.log('Built launcher-managed component from published Java source');

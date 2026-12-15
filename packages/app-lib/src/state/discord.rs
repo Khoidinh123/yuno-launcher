@@ -15,6 +15,30 @@ pub struct DiscordGuard {
 }
 
 impl DiscordGuard {
+    pub fn maintain_activity(state: Arc<crate::state::State>) {
+        tokio::spawn(async move {
+            let mut interval =
+                tokio::time::interval(std::time::Duration::from_secs(15));
+            interval.set_missed_tick_behavior(
+                tokio::time::MissedTickBehavior::Skip,
+            );
+            interval.tick().await;
+            loop {
+                interval.tick().await;
+                if let Err(error) = state
+                    .presence
+                    .discord_rpc
+                    .clear_to_default(true, &state.pool, &state.process_manager)
+                    .await
+                {
+                    tracing::debug!(
+                        "Cá Con Discord presence will retry: {error}"
+                    );
+                }
+            }
+        });
+    }
+
     /// Initialize discord IPC client, and attempt to connect to it
     /// If it fails, it will still return a DiscordGuard, but the client will be unconnected
     pub fn init() -> crate::Result<DiscordGuard> {
@@ -30,9 +54,6 @@ impl DiscordGuard {
     /// This MUST be called first in any client method that requires a connection, because those can PANIC if the client is not connected
     /// (No connection is different than a failed connection, the latter will not panic and can be retried)
     pub async fn retry_if_not_ready(&self) -> bool {
-        if option_env!("YUNO_PRIVACY_REVIEW") == Some("1") {
-            return false;
-        }
         let mut client = self.client.write().await;
         if !self.connected.load(std::sync::atomic::Ordering::Relaxed) {
             if client.connect().is_ok() {
@@ -74,10 +95,10 @@ impl DiscordGuard {
             return Ok(());
         }
 
-        let activity = Activity::new().details("Yuno Launcher").state(msg).assets(
+        let activity = Activity::new().details("Cá Con Launcher").state(msg).assets(
             Assets::new()
                 .large_image("https://cdn.discordapp.com/app-icons/1576224980448968824/eb5e40e84144ead66a33f68b2f29b7d0.png?size=256")
-                .large_text("Yuno Launcher"),
+                .large_text("Cá Con Launcher"),
         );
 
         // Attempt to set the activity
@@ -104,7 +125,7 @@ impl DiscordGuard {
         reconnect_if_fail: bool,
     ) -> crate::Result<()> {
         // Attempt to connect if not connected. Do not continue if it fails, as the client.clear_activity can panic if it never was connected
-        if !self.retry_if_not_ready().await {
+        if !self.connected.load(std::sync::atomic::Ordering::Relaxed) {
             return Ok(());
         }
 
@@ -140,14 +161,18 @@ impl DiscordGuard {
         let running_instances = process_manager.get_all();
         if let Some(existing_child) = running_instances.first() {
             self.set_activity(
-                &format!("Playing {}", existing_child.instance_name),
+                &format!("Đang chơi {}", existing_child.instance_name),
                 reconnect_if_fail,
                 pool,
             )
             .await?;
         } else {
-            self.set_activity("Đang ở Yuno Launcher", reconnect_if_fail, pool)
-                .await?;
+            self.set_activity(
+                "Đang ở Cá Con Launcher",
+                reconnect_if_fail,
+                pool,
+            )
+            .await?;
         }
         Ok(())
     }
