@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('build','clippy','test','test-compile','pack-test','account-test')][string]$Mode='build',
+    [ValidateSet('build','clippy','test','test-compile','pack-test','account-test','starter-test')][string]$Mode='build',
     [switch]$Release,
     [switch]$Offline
 )
@@ -42,12 +42,14 @@ $env:JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dfile.encoding=UTF-8'
 $env:GRADLE_USER_HOME="$PSScriptRoot/tools/gradle-cache"
 $cargoArgs=@($Mode,'-p','theseus_gui')
 if($Mode -eq 'clippy'){$cargoArgs+=@('-p','theseus','--all-targets')}
+if($Mode -eq 'starter-test'){$cargoArgs=@('test','-p','theseus_gui','api::cacon_starter_pack::tests','--bin','theseus_gui')}
 if($Mode -eq 'account-test'){$cargoArgs=@('test','-p','theseus_gui','api::cacon_account::tests','--bin','theseus_gui')}
 if($Mode -eq 'pack-test'){$cargoArgs=@('test','-p','theseus_gui','api::cacon_pack::tests','--bin','theseus_gui')}
 if($Mode -eq 'test'){$cargoArgs=@('test','-p','theseus','--features','tauri','--lib','cacon_offline_tests')}
 if($Mode -eq 'test-compile'){$cargoArgs=@('rustc','-p','theseus','--features','tauri','--lib','--tests','--profile','test')}
 if($Release){$cargoArgs+='--release'}
 if($Offline){$cargoArgs+='--offline'}
+if($Mode -eq 'starter-test'){$cargoArgs+=@('--','--include-ignored')}
 if($Mode -eq 'test-compile'){
     $manifestResource=Get-ChildItem "$PSScriptRoot/target/debug/build/theseus_gui" -Recurse -Filter libresource.a | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     $cargoArgs+=@('--',"-Clink-arg=$($manifestResource.FullName)")

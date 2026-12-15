@@ -243,6 +243,31 @@ pub async fn list_jobs(
         .collect())
 }
 
+/// Recover the starter installation after a process exit without creating a second instance.
+pub async fn find_local_modpack_job(
+    path: &Path,
+    title: &str,
+    created_after: Option<i64>,
+) -> crate::Result<Option<InstallJobSnapshot>> {
+    let state = State::get().await?;
+    for job in store::list_all(&state.pool).await? {
+        let matches_source = matches!(store::get_request(job.id, &state.pool).await?, Some(InstallRequest::CreateModpackInstance { location: CreatePackLocation::FromFile { path: source }, .. }) if source == path);
+        let completed_start = job.kind == super::model::InstallJobKind::CreateModpackInstance
+            && job.status == InstallJobStatus::Succeeded
+            && created_after
+                .is_some_and(|time| job.created.timestamp_millis() >= time)
+            && job
+                .state
+                .display
+                .as_ref()
+                .is_some_and(|display| display.title == title);
+        if matches_source || completed_start {
+            return Ok(Some(job.snapshot()));
+        }
+    }
+    Ok(None)
+}
+
 pub async fn get_job(job_id: Uuid) -> crate::Result<InstallJobSnapshot> {
     let state = State::get().await?;
     Ok(store::get_required(job_id, &state.pool).await?.snapshot())

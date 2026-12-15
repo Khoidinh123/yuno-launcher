@@ -4,6 +4,7 @@ use theseus::error_code;
 
 pub mod auth;
 pub mod cacon_account;
+pub mod cacon_starter_pack;
 mod cacon_pack;
 mod cacon_performance;
 pub mod import;

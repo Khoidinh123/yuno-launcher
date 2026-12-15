@@ -50,6 +50,8 @@ async fn initialize_state(
         }
     });
 
+    api::cacon_starter_pack::start(app.clone());
+
     Ok(())
 }
 
