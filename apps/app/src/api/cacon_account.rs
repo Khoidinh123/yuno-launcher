@@ -565,7 +565,17 @@ pub async fn prepare_tab_badge<R: Runtime>(
     else {
         return Ok(None);
     };
-    let local = theseus::minecraft_skins::yuno_local_skin(default_id).await?;
+    let local = match theseus::minecraft_skins::yuno_local_skin(default_id)
+        .await
+    {
+        Ok(skin) => skin,
+        Err(error) => {
+            tracing::warn!(
+                "Local skin unavailable; TAB support remains active: {error}"
+            );
+            None
+        }
+    };
     let skin = local.as_ref().and_then(|skin| {
         skin.texture.as_str().strip_prefix("data:image/png;base64,").map(|png| json!({
             "png":png,"model":if matches!(skin.variant,theseus::minecraft_skins::MinecraftSkinVariant::Slim){"slim"}else{"classic"}
@@ -589,7 +599,15 @@ pub async fn prepare_tab_badge<R: Runtime>(
         return Ok(Some(internal));
     }
     let account = if sharing_enabled(app).await? {
-        load(app).await?
+        match load(app).await {
+            Ok(account) => account,
+            Err(error) => {
+                tracing::warn!(
+                    "Shared skin account unavailable; using guest TAB session: {error}"
+                );
+                None
+            }
+        }
     } else {
         None
     };
