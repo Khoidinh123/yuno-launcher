@@ -1,0 +1,75 @@
+name: Yuno Linux review build (unsigned)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-review:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 100
+    env:
+      SQLX_OFFLINE: 'true'
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      YUNO_PRIVACY_REVIEW: '1'
+      VITE_YUNO_PRIVACY_REVIEW: '1'
+      TURBO_TELEMETRY_DISABLED: '1'
+      TAURI_ENV_PLATFORM: linux
+      APPIMAGE_EXTRACT_AND_RUN: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf libfuse2
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78
+        id: java21
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build internal Fabric component
+        env:
+          JAVA21_HOME: ${{ steps.java21.outputs.path }}
+        run: node scripts/yuno/build-client-support.mjs
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Rust and locked dependencies
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup override set 1.100.1
+          corepack enable
+          corepack pnpm install --frozen-lockfile
+          cp packages/app-lib/.env.prod packages/app-lib/.env
+      - name: Prepare review configuration and frontend
+        run: |
+          node scripts/yuno/prepare-review-build.mjs
+          corepack pnpm i18n:coverage
+          corepack pnpm --filter @modrinth/app-frontend build
+          node scripts/yuno/prepare-review-build.mjs --after-frontend
+      - name: Build Linux launcher and packages
+        run: |
+          cargo build -p theseus_gui --locked
+          cp target/debug/theseus_gui target/debug/YunoLauncher
+          corepack pnpm --filter @modrinth/app exec tauri bundle --debug --bundles deb,appimage
+      - name: Verify and stage Linux packages
+        run: |
+          mkdir -p candidate
+          cp target/debug/bundle/deb/*.deb candidate/
+          cp target/debug/bundle/appimage/*.AppImage candidate/
+          cp docs/signing/INSTALL-NOTICE.txt docs/signing/PRIVACY.md candidate/
+          dpkg-deb --contents candidate/*.deb > candidate/DEB-CONTENTS.txt
+          if grep -E 'caconmod.zip|/credits/' candidate/DEB-CONTENTS.txt; then exit 1; fi
+          cd candidate
+          sha256sum -- *.deb *.AppImage INSTALL-NOTICE.txt PRIVACY.md DEB-CONTENTS.txt > SHA256SUMS-Linux.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: yuno-linux-review-unsigned
+          path: candidate/
+          if-no-files-found: error
+          retention-days: 30

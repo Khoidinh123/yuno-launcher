@@ -8,7 +8,7 @@ config.productName='Yuno Launcher Review';
 config.app.windows[0].title='Yuno Launcher Review (unsigned)';
 config.bundle.resources={'resources/yuno-client-support-1.0.0.jar':'resources/yuno-client-support-1.0.0.jar'};
 config.bundle.licenseFile='../../docs/signing/INSTALL-NOTICE.txt';
-config.bundle.targets=['nsis'];
+config.bundle.targets=process.platform==='linux'?['deb','appimage']:['nsis'];
 config.bundle.createUpdaterArtifacts=false;
 config.bundle.windows.nsis.compression='zlib';
 await fs.writeFile(path.join(root,'apps/app/tauri.conf.json'),JSON.stringify(config,null,2)+'\n');
