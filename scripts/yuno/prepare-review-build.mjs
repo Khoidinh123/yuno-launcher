@@ -10,6 +10,7 @@ config.bundle.resources={'resources/yuno-client-support-1.0.0.jar':'resources/yu
 config.bundle.licenseFile='../../docs/signing/INSTALL-NOTICE.txt';
 config.bundle.targets=process.platform==='linux'?['deb','appimage']:['nsis'];
 config.bundle.createUpdaterArtifacts=false;
+if(process.platform==='linux')await fs.writeFile(path.join(root,'apps/app/tauri.linux.conf.json'),JSON.stringify({mainBinaryName:'YunoLauncher'},null,2)+'\n');
 config.bundle.windows.nsis.compression='zlib';
 await fs.writeFile(path.join(root,'apps/app/tauri.conf.json'),JSON.stringify(config,null,2)+'\n');
 if(process.argv.includes('--after-frontend')){
